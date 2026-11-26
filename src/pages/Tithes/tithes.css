@@ -1,0 +1,154 @@
+/* =========================================================
+   Tithes — reuses the Ledger form/modal styles (ledger.css)
+   ========================================================= */
+
+.tithe-anon-pill {
+    margin-left: 8px;
+
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+
+    white-space: nowrap;
+}
+
+.ledger-type-btn i {
+    margin-right: 4px;
+}
+
+/* =========================================================
+   View tabs (Entries / Members)
+   ========================================================= */
+
+.tithe-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.tithe-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    background: var(--card);
+    color: var(--text-muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.tithe-tab.is-active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+
+/* =========================================================
+   Members view — date nav + inline inputs
+   ========================================================= */
+
+
+
+.tithe-member-table td {
+    vertical-align: middle;
+}
+
+.tithe-row-given td {
+    background: #f3fbf7;
+}
+
+.tithe-amount-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tithe-inline-input {
+    padding: 6px 8px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    font-size: 14px;
+    color: var(--text);
+    background: var(--card);
+}
+
+.tithe-inline-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(83, 74, 183, 0.12);
+}
+
+.tithe-inline-input:disabled {
+    background: #f6f6f6;
+}
+
+.tithe-inline-input--amount {
+    width: 120px;
+    text-align: right;
+}
+
+
+/* =========================================================
+   Members view — readable date stepper:
+   ‹ Oct 18 📅 ›  (reuses .finance-period-stepper)
+   ========================================================= */
+
+.tithe-date-label {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 0 10px;
+    white-space: nowrap;
+
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+
+    cursor: pointer;
+}
+
+.tithe-date-label span {
+    flex: 1;
+    text-align: center;
+}
+
+.tithe-date-label i {
+    color: var(--text-muted);
+}
+
+.tithe-date-label:hover i {
+    color: var(--primary);
+}
+
+/* Invisible native date input stretched over the label — keeps the browser's picker
+   (and keyboard support) while showing the readable date instead of 10/18/2026. */
+.tithe-date-input {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+
+    cursor: pointer;
+}
+
+.tithe-date-label:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    border-radius: 6px;
+}

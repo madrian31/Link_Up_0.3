@@ -1,0 +1,304 @@
+/* Reuse the shared page/card/button styles and design tokens. */
+@import "../Members/members.css";
+
+
+/* =========================================================
+   Manage Lists grid
+   ========================================================= */
+
+.lookup-lists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.lookup-list-card {
+    padding: 1.25rem;
+}
+
+
+/* =========================================================
+   Lookup List Editor
+   ========================================================= */
+
+.lookup-list-title {
+    margin: 0 0 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: var(--text);
+}
+
+.lookup-list-saving {
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--text-muted);
+}
+
+.lookup-list-add-row {
+    display: flex;
+    gap: 8px;
+
+    margin-bottom: 12px;
+}
+
+.lookup-list-add-row input {
+    flex: 1;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    padding: 8px 12px;
+
+    font-size: 14px;
+
+    color: var(--text);
+
+    background: var(--card);
+}
+
+.lookup-list-items {
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.lookup-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 8px 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    color: var(--text);
+}
+
+.lookup-list-edit-input {
+    flex: 1;
+
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+
+    padding: 4px 8px;
+
+    font-size: 14px;
+
+    color: var(--text);
+}
+
+.lookup-list-item-actions {
+    display: flex;
+    gap: 4px;
+
+    flex-shrink: 0;
+}
+
+.lookup-list-item-actions .btn-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.lookup-list-empty {
+    padding: 10px;
+
+    font-size: 13px;
+
+    color: var(--text-muted);
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   General Fund — Starting Balance
+   ========================================================= */
+
+.starting-balance .lookup-list-title i {
+    margin-right: 6px;
+    color: var(--primary);
+}
+
+.starting-balance-help {
+    margin: 0 0 14px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: var(--text-muted);
+}
+
+.starting-balance-view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.starting-balance-value {
+    display: block;
+
+    font-size: 26px;
+    font-weight: 800;
+
+    color: var(--text);
+}
+
+.starting-balance-meta {
+    display: block;
+    margin-top: 2px;
+
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.starting-balance-edit label {
+    display: block;
+    margin-bottom: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   Auto-save status (pages without a Save button)
+   ========================================================= */
+
+.autosave-status {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--text-muted);
+}
+
+.autosave-status.is-saved {
+    color: var(--success);
+}
+
+.autosave-status.is-error {
+    color: var(--danger);
+}
+
+.autosave-retry {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   Settings → Departments
+   ========================================================= */
+
+.dept-notice {
+    justify-content: space-between;
+}
+
+.dept-notice .btn-icon {
+    margin-left: auto;
+    color: inherit;
+}
+
+.dept-add-row {
+    max-width: 560px;
+}
+
+/* Inline field that saves itself (AutoSaveInput) — also used by Finance → Department Funds. */
+.dept-input {
+    width: 100%;
+    min-width: 140px;
+    box-sizing: border-box;
+
+    padding: 7px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+
+    background: transparent;
+}
+
+.dept-input:hover {
+    border-color: var(--border);
+}
+
+.dept-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--card);
+    box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
+}
+
+.dept-input--amount {
+    max-width: 170px;
+    text-align: right;
+}
+
+.dept-row-inactive .dept-input {
+    color: var(--text-muted);
+}
+
+.dept-status-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 12px;
+
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    color: var(--text-muted);
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.dept-status-btn.is-active {
+    border-color: #a7f3d0;
+    color: var(--success);
+    background: #ecfdf5;
+}
+
+.dept-status-btn:hover {
+    border-color: var(--primary);
+}
+
+.dept-help {
+    margin: 14px 0 0;
+    padding-left: 18px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--text-muted);
+}

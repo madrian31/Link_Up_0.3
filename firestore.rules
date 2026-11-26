@@ -1,0 +1,133 @@
+rules_version = '2';
+
+// LINK Up — Firestore security rules.
+//
+// To use: Firebase Console → Firestore Database → Rules → paste this whole
+// file → Publish. Do it only AFTER the first Super Admin account exists and
+// you can sign in, or you'll be locked out of your own data.
+//
+// Roles (same split as the app — see UserRole in src/types/auth.ts):
+//   superadmin  everything, including Admin and Super Admin accounts
+//   admin       all church data and settings; manages User accounts only
+//   user        Home, Calendar, Program Line-up and Praise & Worship only —
+//               view only; they change nothing but their own account
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function account() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Signed in, with an account record that hasn't been turned off.
+    function isActiveUser() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && account().isActive == true;
+    }
+
+    function isStaff() {
+      return isActiveUser() && account().role in ['superadmin', 'admin'];
+    }
+
+    function isSuperAdmin() {
+      return isActiveUser() && account().role == 'superadmin';
+    }
+
+    function setupDone() {
+      return exists(/databases/$(database)/documents/appConfig/setup);
+    }
+
+    // Role of the account a usernames/ entry points to, after this write.
+    function roleAfter(uid) {
+      return getAfter(/databases/$(database)/documents/users/$(uid)).data.role;
+    }
+
+    // ── First-time setup flag. The login page checks it before anyone is
+    // signed in; it's made once (with the first Super Admin), never changed.
+    match /appConfig/setup {
+      allow get: if true;
+      allow create: if signedIn() && !setupDone();
+      allow update, delete: if false;
+    }
+
+    // ── Username → sign-in email, looked up by the login page before
+    // sign-in. One username at a time only — nobody can list them all.
+    match /usernames/{username} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isSuperAdmin()
+        || (isStaff() && roleAfter(request.resource.data.uid) == 'user')
+        || (signedIn() && !setupDone() && request.resource.data.uid == request.auth.uid);
+      // Moved to a new sign-in when a no-email account's password is reset.
+      allow update: if isSuperAdmin()
+        || (isStaff()
+            && get(/databases/$(database)/documents/users/$(resource.data.uid)).data.role == 'user'
+            && roleAfter(request.resource.data.uid) == 'user');
+      allow delete: if isSuperAdmin();
+    }
+
+    // ── Accounts.
+    match /users/{uid} {
+      // Your own record — even when turned off, so the app can tell you why.
+      allow get: if signedIn() && (request.auth.uid == uid || isStaff());
+      allow list: if isStaff();
+      // Super Admins make any account; Admins make Users only; the very
+      // first account makes itself a Super Admin.
+      allow create: if isSuperAdmin()
+        || (isStaff() && request.resource.data.role == 'user')
+        || (signedIn() && !setupDone() && request.auth.uid == uid && request.resource.data.role == 'superadmin');
+      // Super Admins change any account; Admins change Users (who stay
+      // Users); anyone may change their own name and member link, and record
+      // when they last opened the app — never their own role or status.
+      allow update: if isSuperAdmin()
+        || (isStaff() && resource.data.role == 'user' && request.resource.data.role == 'user')
+        || (isActiveUser() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['lastLoginAt', 'displayName', 'memberId']));
+      allow delete: if false;
+    }
+
+    // ── What Users' pages show (Home, Calendar, Program Line-up, P&W) —
+    // read only. Changes to these are made by Super Admins and Admins, through
+    // the rule below.
+    match /calendarEvents/{id} {
+      allow read: if isActiveUser();
+    }
+    match /calendarCategories/{id} {
+      allow read: if isActiveUser();
+    }
+    match /programLineUp/{id} {
+      allow read: if isActiveUser();
+    }
+    match /rotationQueues/{id} {
+      allow read: if isActiveUser();
+    }
+    match /praiseWorshipLineUp/{id} {
+      allow read: if isActiveUser();
+    }
+    match /themePresets/{id} {
+      allow read: if isActiveUser();
+    }
+    match /lookupLists/{id} {
+      allow read: if isActiveUser();
+    }
+    match /members/{id} {
+      // Names for line-ups, the P&W team and birthdays.
+      allow read: if isActiveUser();
+    }
+
+    // ── Everything else (finance, attendance, visitation, pledges, Sunday
+    // School, settings — and full access to the collections above): Super
+    // Admins and Admins. The account collections are left out, so these
+    // rules never apply to them.
+    match /{collection}/{document=**} {
+      allow read, write: if isStaff()
+        && !(collection in ['users', 'usernames', 'appConfig']);
+    }
+  }
+}
