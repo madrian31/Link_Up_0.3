@@ -1,0 +1,61 @@
+import { AttendanceRecord } from '../types/attendance'
+import { useCallback, useEffect, useState } from 'react'
+import {
+    getAllAttendanceRecords,
+    addAttendanceRecord,
+    updateAttendanceRecord,
+} from '../services/attendance'
+
+type AttendanceStatus = 'Present' | 'Absent'
+
+export default function useAttendance() {
+    const [attendanceRecords, setAttendanceRecords] = useState<AttendanceRecord[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<Error | null>(null)
+
+    useEffect(() => {
+        let cancelled = false
+
+        const fetchAttendanceRecords = async () => {
+            try {
+                const records = await getAllAttendanceRecords()
+                if (!cancelled) setAttendanceRecords(records)
+            } catch (err) {
+                console.error('Error fetching attendance records:', err)
+                if (!cancelled) setError(err as Error)
+            } finally {
+                if (!cancelled) setLoading(false)
+            }
+        }
+
+        fetchAttendanceRecords()
+        return () => { cancelled = true }
+    }, [])
+
+    const handleAttendanceChange = useCallback(
+        async (memberId: string, date: string, status: AttendanceStatus) => {
+            try {
+                const existing = attendanceRecords.find(
+                    r => r.memberId === memberId && r.date === date
+                )
+
+                if (existing) {
+                    await updateAttendanceRecord(existing.id, { status })
+                    setAttendanceRecords(prev =>
+                        prev.map(r => (r.id === existing.id ? { ...r, status } : r))
+                    )
+                } else {
+                    const created = await addAttendanceRecord({ memberId, date, status })
+                    setAttendanceRecords(prev => [...prev, created])
+                }
+            } catch (err) {
+                console.error('Error updating attendance record:', err)
+                setError(err as Error)
+                throw err // let the caller show a toast, etc.
+            }
+        },
+        [attendanceRecords]
+    )
+
+    return { attendanceRecords, handleAttendanceChange, loading, error }
+}
