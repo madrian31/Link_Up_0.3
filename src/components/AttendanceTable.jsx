@@ -53,17 +53,13 @@ export default function AttendanceTable() {
                 <table className="member-table">
                     <thead>
                         <tr>
-                            <th>First Name</th>
-                            <th>Middle Name</th>
-                            <th>Last Name</th>
+                            <th>Name</th>
                         </tr>
                     </thead>
                     <tbody>
                         {filteredMembers.map((member) => (
                             <tr key={member.id}>
-                                <td>{member.firstName}</td>
-                                <td>{member.middleName}</td>
-                                <td>{member.lastName}</td>
+                                <td>{member.lastName}, {member.firstName} {member.middleName}</td>
                             </tr>
                         ))}
                     </tbody>
