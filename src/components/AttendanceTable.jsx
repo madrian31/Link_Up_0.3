@@ -1,7 +1,9 @@
-import {useState} from 'react'
+import { useState, useMemo } from 'react'
 import { useMembers } from '../hooks/useMembers'
 
 import SearchFilter from './SearchFilter'
+
+import getSundaysPerMonth from '../utils/getSundaysPerMonth'
 
 import './MembersTable.css'
 import './SearchFilter.css'
@@ -18,7 +20,9 @@ export default function AttendanceTable() {
         )
     )
 
-    
+    const sundays = useMemo(() => {
+        return getSundaysPerMonth(new Date().getFullYear(), new Date().getMonth())
+    }, [])
 
   return (
     <div className="member-list">
@@ -39,12 +43,22 @@ export default function AttendanceTable() {
                     <thead>
                         <tr>
                             <th>Name</th>
+                            {sundays.map((sunday) => (
+                                <th key={sunday.toISOString()}>
+                                    {sunday.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })}
+                                </th>
+                            ))}
                         </tr>
                     </thead>
                     <tbody>
                         {filteredMembers.map((member) => (
                             <tr key={member.id}>
                                 <td>{member.lastName}, {member.firstName} {member.middleName}</td>
+                                {sundays.map((sunday) => (
+                                    <td key={sunday.toISOString()}>
+                                      <input type="radio" name={`attendance-${member.id}`} />
+                                    </td>
+                                ))}
                             </tr>
                         ))}
                     </tbody>
