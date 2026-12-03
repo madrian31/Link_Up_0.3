@@ -44,12 +44,6 @@ export default function MembersTable() {
         navigate(`/members/MembersForm/${member.id}`)
     }
 
-    const handleDelete = (member) => {
-        if (!window.confirm(`Delete ${member.firstName} ${member.lastName}?`)) return
-        console.log('Delete', member)
-        // TODO: tawagin ang delete API tapos i-update ang members state
-    }
-
     if (loading) {
         return <div className="member-list-status">Loading members...</div>
     }
@@ -102,7 +96,6 @@ export default function MembersTable() {
                                     <td className="col-actions">
                                         <ElipsisMenu
                                             onEdit={() => navigate(`/members/MembersForm/${member.id}`)}
-                                            onDelete={() => handleDelete(member.id)}
                                             />
                                     </td>
                                 </tr>
