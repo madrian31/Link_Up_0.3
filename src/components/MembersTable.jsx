@@ -1,7 +1,8 @@
-import { getMembers } from '../services/members'
-import { useEffect, useMemo, useState } from 'react'
-import { useSearch } from '../hooks/useSearch'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+
+import { useMembers } from '../hooks/useMembers'
+import { useSearch } from '../hooks/useSearch'
 
 import SearchFilter from './SearchFilter'
 import ElipsisMenu from './ElipsisMenu'
@@ -15,8 +16,7 @@ const MEMBER_SEARCH_FIELDS = ['firstName', 'middleName', 'lastName', 'email']
 
 export default function MembersTable() {
     const navigate = useNavigate()
-    const [members, setMembers] = useState([])
-    const [loading, setLoading] = useState(true)
+    const { members, loading } = useMembers()
     const [gender, setGender] = useState('')
     const { search, setSearch, results } = useSearch(members, MEMBER_SEARCH_FIELDS)
 
@@ -24,21 +24,6 @@ export default function MembersTable() {
         () => (gender ? results.filter((m) => m.gender === gender) : results),
         [results, gender]
     )
-
-    useEffect(() => {
-        const fetchMembers = async () => {
-            try {
-                const data = await getMembers()
-                setMembers(data)
-            } catch (error) {
-                console.error("Error fetching members:", error)
-            } finally {
-                setLoading(false)
-            }
-        }
-
-        fetchMembers()
-    }, [])
 
     const handleEdit = (member) => {
         navigate(`/members/MembersForm/${member.id}`)
@@ -68,9 +53,7 @@ export default function MembersTable() {
                 <table className="member-table">
                     <thead>
                         <tr>
-                            <th>Last Name</th>
-                            <th>First Name</th>
-                            <th>Middle Name</th>
+                            <th>Name</th>
                             <th className="col-email">Email</th>
                             <th>Birthday</th>
                             <th className="col-age">Age</th>
@@ -80,23 +63,19 @@ export default function MembersTable() {
                     <tbody>
                         {filteredMembers.length === 0 ? (
                             <tr>
-                                <td colSpan="7" className="member-table-empty">
+                                <td colSpan={5} className="member-table-empty">
                                     {search || gender ? 'No members match your search.' : 'No members yet.'}
                                 </td>
                             </tr>
                         ) : (
                             filteredMembers.map((member) => (
                                 <tr key={member.id}>
-                                    <td title={member.lastName}>{member.lastName}</td>
-                                    <td title={member.firstName}>{member.firstName}</td>
-                                    <td title={member.middleName}>{member.middleName}</td>
+                                    <td>{member.lastName}, {member.firstName} {member.middleName}</td>
                                     <td title={member.email}>{member.email}</td>
                                     <td>{formatDate(member.birthday)}</td>
                                     <td className="col-age">{member.age}</td>
                                     <td className="col-actions">
-                                        <ElipsisMenu
-                                            onEdit={() => navigate(`/members/MembersForm/${member.id}`)}
-                                            />
+                                        <ElipsisMenu onEdit={() => handleEdit(member)} />
                                     </td>
                                 </tr>
                             ))

@@ -1,6 +1,5 @@
-import {getMembers} from '../services/members'
-import {useSearch} from '../hooks/useSearch'
-import {useEffect, useState} from 'react'
+import {useState} from 'react'
+import { useMembers } from '../hooks/useMembers'
 
 import SearchFilter from './SearchFilter'
 
@@ -11,29 +10,13 @@ const MEMBER_SEARCH_FIELDS = ['firstName', 'middleName', 'lastName']
 
 export default function AttendanceTable() {
 
-    const [members, setMembers] = useState([])
-    const [loading, setLoading] = useState(true)
-     const {search, setSearch, results: filteredMembers} = useSearch(members, MEMBER_SEARCH_FIELDS)
-
-
-    useEffect(() => {
-        const fetchMembers = async () => {
-            try {
-                const membersData = await getMembers()
-                setMembers(membersData)
-            } catch (error) {
-                console.error('Error fetching members:', error)
-            } finally {
-                setLoading(false)
-            }
-        }
-
-        fetchMembers()
-    }, [])
-
-    if (loading) {
-        return <div className="member-list-status">Loading members...</div>
-    }
+    const { members} = useMembers()
+    const [search, setSearch] = useState('')
+    const filteredMembers = members.filter((member) =>
+        MEMBER_SEARCH_FIELDS.some((field) =>
+            member[field]?.toLowerCase().includes(search.toLowerCase())
+        )
+    )
 
   return (
     <div className="member-list">
