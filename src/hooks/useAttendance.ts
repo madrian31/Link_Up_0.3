@@ -33,29 +33,40 @@ export default function useAttendance() {
     }, [])
 
     const handleAttendanceChange = useCallback(
-        async (memberId: string, date: string, status: AttendanceStatus) => {
-            try {
-                const existing = attendanceRecords.find(
-                    r => r.memberId === memberId && r.date === date
-                )
+    async (memberId: string, date: string, status: AttendanceStatus) => {
+        const existing = attendanceRecords.find(
+            r => r.memberId === memberId && r.date === date
+        )
+        const previous = attendanceRecords
 
-                if (existing) {
-                    await updateAttendanceRecord(existing.id, { status })
-                    setAttendanceRecords(prev =>
-                        prev.map(r => (r.id === existing.id ? { ...r, status } : r))
-                    )
-                } else {
-                    const created = await addAttendanceRecord({ memberId, date, status })
-                    setAttendanceRecords(prev => [...prev, created])
-                }
-            } catch (err) {
-                console.error('Error updating attendance record:', err)
-                setError(err as Error)
-                throw err // let the caller show a toast, etc.
+        try {
+            if (existing) {
+                setAttendanceRecords(prev =>
+                    prev.map(r => (r.id === existing.id ? { ...r, status } : r))
+                )
+                await updateAttendanceRecord(existing.id, { status })
+            } else {
+                const tempId = `temp-${memberId}-${date}`
+                setAttendanceRecords(prev => [
+                    ...prev,
+                    { id: tempId, memberId, date, status },
+                ])
+
+                const created = await addAttendanceRecord({ memberId, date, status })
+
+                setAttendanceRecords(prev =>
+                    prev.map(r => (r.id === tempId ? created : r))
+                )
             }
-        },
-        [attendanceRecords]
-    )
+        } catch (err) {
+            console.error('Error updating attendance record:', err)
+            setAttendanceRecords(previous) 
+            setError(err as Error)
+            throw err
+        }
+    },
+    [attendanceRecords]
+)
 
     return { attendanceRecords, handleAttendanceChange, loading, error }
 }
