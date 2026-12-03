@@ -18,6 +18,8 @@ export default function AttendanceTable() {
         )
     )
 
+    
+
   return (
     <div className="member-list">
          <div className="member-list-header">

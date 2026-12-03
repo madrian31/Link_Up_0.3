@@ -20,6 +20,7 @@ export default function MembersTable() {
     const [gender, setGender] = useState('')
     const { search, setSearch, results } = useSearch(members, MEMBER_SEARCH_FIELDS)
 
+
     const filteredMembers = useMemo(
         () => (gender ? results.filter((m) => m.gender === gender) : results),
         [results, gender]
@@ -43,6 +44,7 @@ export default function MembersTable() {
                     placeholder="Search members..."
                     gender={gender}
                     onGenderChange={setGender}
+                    showGenderFilter={true}
                 />
                 <span className="member-list-count">
                     {filteredMembers.length} {filteredMembers.length === 1 ? 'member' : 'members'}
