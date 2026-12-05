@@ -46,7 +46,11 @@
 .cal-day:hover { background: var(--hover); }
 .cal-day:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .cal-day.out { color: var(--text-muted); opacity: 0.45; }
-.cal-day.today { box-shadow: inset 0 0 0 2px var(--focus); font-weight: 700; }
+
+/* Today: navy text only, no background */
+.cal-day.today { color: var(--navy); font-weight: 700; }
+
+/* Selected: must stay below .today so it wins */
 .cal-day.sel { background: var(--navy); color: #fff; font-weight: 600; }
 
 .cal-dot {

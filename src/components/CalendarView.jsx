@@ -14,7 +14,7 @@ const toKey = (d) =>
 
 export default function CalendarView({ onSelect, markedDates = [] }) {
   const today = new Date();
-  const [selected, setSelected] = useState(today);
+  const [selected, setSelected] = useState(null);
   const [view, setView] = useState(
     new Date(today.getFullYear(), today.getMonth(), 1)
   );
@@ -34,20 +34,21 @@ export default function CalendarView({ onSelect, markedDates = [] }) {
 
   return (
     <section className="cal" aria-label="Calendar">
-      
       <MonthNavigator currentMonth={view} onMonthChange={setView} />
+
       <div className="cal-grid">
         {DAYS.map((d) => (
           <div key={d} className="cal-dow">{d}</div>
         ))}
       </div>
+
       <div className="cal-grid">
         {cells.map((d) => {
           const cls = [
             "cal-day",
             d.getMonth() !== view.getMonth() && "out",
             isSame(d, today) && "today",
-            isSame(d, selected) && "sel",
+            selected && isSame(d, selected) && "sel",
           ]
             .filter(Boolean)
             .join(" ");
