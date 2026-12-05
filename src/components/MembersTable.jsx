@@ -17,9 +17,10 @@ const MEMBER_SEARCH_FIELDS = ['firstName', 'middleName', 'lastName', 'email']
 export default function MembersTable({ isArchived = false }) {
     const navigate = useNavigate()
     const { members, loading, refetch } = useMembers(isArchived)
-    const { archiveMember } = useArchiveMember()
+    const { archiveMember, unarchiveMember } = useArchiveMember()
     const [gender, setGender] = useState('')
     const { search, setSearch, results } = useSearch(members, MEMBER_SEARCH_FIELDS)
+    
 
     const filteredMembers = useMemo(
         () => (gender ? results.filter((m) => m.gender === gender) : results),
@@ -31,8 +32,12 @@ export default function MembersTable({ isArchived = false }) {
     }
 
     const handleArchive = async (member) => {
-        if (!window.confirm(`Archive ${member.firstName} ${member.lastName}?`)) return
-        const ok = await archiveMember(member.id)
+        const action = isArchived ? 'Unarchive' : 'Archive'
+        if (!window.confirm(`${action} ${member.firstName} ${member.lastName}?`)) return
+
+        const ok = isArchived
+            ? await unarchiveMember(member.id)
+            : await archiveMember(member.id)
         if (ok) refetch()
     }
 
@@ -89,6 +94,7 @@ export default function MembersTable({ isArchived = false }) {
                                         <ElipsisMenu
                                             onEdit={() => handleEdit(member)}
                                             onArchive={() => handleArchive(member)}
+                                            isArchived={isArchived}
                                         />
                                     </td>
                                 </tr>

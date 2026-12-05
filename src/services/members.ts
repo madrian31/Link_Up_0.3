@@ -92,3 +92,10 @@ export async function archiveMember(id: string) {
     updatedAt: Timestamp.now(),
   })
 }
+
+export async function unarchiveMember(id: string) {
+  await updateDoc(doc(db, MEMBERS, id), {
+    IsArchived: false,
+    updatedAt: Timestamp.now(),
+  })
+}

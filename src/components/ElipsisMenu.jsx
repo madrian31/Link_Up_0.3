@@ -3,7 +3,7 @@ import './ElipsisMenu.css'
 
 const MENU_WIDTH = 140
 
-export default function ElipsisMenu({ onEdit, onArchive }) {
+export default function ElipsisMenu({ onEdit, onArchive, isArchived = false }) {
     const [open, setOpen] = useState(false)
     const [pos, setPos] = useState({ top: 0, left: 0 })
     const buttonRef = useRef(null)
@@ -87,7 +87,7 @@ export default function ElipsisMenu({ onEdit, onArchive }) {
                         role="menuitem"
                         onClick={() => handleSelect(onArchive)}
                     >
-                        Archive
+                        {isArchived ? 'Unarchive' : 'Archive'}
                     </button>
                 </div>
             )}
