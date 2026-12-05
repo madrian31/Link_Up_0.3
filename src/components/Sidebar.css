@@ -1,0 +1,251 @@
+.app-shell {
+  display: flex;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex: 0 0 275px;
+  flex-direction: column;
+  width: 275px;
+  height: calc(100vh - 40px);
+  min-height: 560px;
+  padding: 25px 20px;
+  overflow: visible;
+  border-radius: 16px;
+  background: #151a2d;
+  color: #fff;
+  transition: width 0.3s ease, flex-basis 0.3s ease;
+}
+
+.sidebar.is-collapsed {
+  flex-basis: 83px;
+  width: 83px;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 45px;
+  padding: 0 5px;
+}
+
+.sidebar-logo {
+  display: grid;
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1ab6f0, #2a5ff0);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sidebar-toggle {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #151a2d;
+  cursor: pointer;
+}
+
+.sidebar-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-collapsed .sidebar-toggle {
+  display: none;
+}
+
+.is-collapsed .sidebar-top {
+  justify-content: center;
+}
+
+.sidebar-nav {
+  flex: 1;
+  margin-top: 40px;
+  overflow-y: auto;
+}
+
+.sidebar-list,
+.sidebar-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-sublist {
+  margin-top: 4px;
+}
+
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-link.is-active {
+  background: #fff;
+  color: #151a2d;
+}
+
+.sidebar-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.sidebar-label {
+  overflow: hidden;
+  transition: opacity 0.2s, width 0.2s;
+}
+
+.sidebar-chevron {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.2s;
+}
+
+.sidebar-group-toggle[aria-expanded="true"] .sidebar-chevron {
+  transform: rotate(180deg);
+}
+
+.sidebar-sublist .sidebar-link {
+  padding-left: 28px;
+  font-size: 14px;
+}
+
+.sidebar-link.is-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.sidebar-link.is-disabled:hover {
+  background: transparent;
+}
+
+.sidebar-link:focus-visible,
+.sidebar-toggle:focus-visible,
+.sidebar-logo:focus-visible {
+  outline: 2px solid #5aa0ff;
+  outline-offset: 2px;
+}
+
+.is-collapsed .sidebar-label,
+.is-collapsed .sidebar-chevron {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.is-collapsed .sidebar-link {
+  width: 52px;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.is-collapsed .sidebar-link::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  z-index: 10;
+  padding: 8px 12px;
+  transform: translateY(-50%);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  color: #151a2d;
+  content: attr(data-label);
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.is-collapsed a.sidebar-link:hover::after,
+.is-collapsed a.sidebar-link:focus-visible::after {
+  opacity: 1;
+}
+
+.is-collapsed .sidebar-group-toggle::after,
+.is-collapsed .sidebar-link.is-disabled::after {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .sidebar {
+    top: 12px;
+    height: calc(100vh - 24px);
+    min-height: 0;
+    padding: 18px 12px;
+  }
+
+  .sidebar-nav {
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar *,
+  .sidebar *::before,
+  .sidebar *::after {
+    transition: none !important;
+  }
+}

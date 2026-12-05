@@ -24,31 +24,34 @@ export class MenuService {
                     sortOrder: 21,
                     name: 'All Members',
                     iconClass: 'fa fa-users',
-                    path: '',
-                }, 
+                    path: '/members/MembersList',
+                },
                 {
                     sortOrder: 22,
                     name: 'Attendance',
                     iconClass: 'fa-solid fa-calendar-check',
-                    path: '',
+                    path: '/attendance/MembersAttendance',
                 },
                 {
                     sortOrder: 23,
-                    name: 'Visitors',
-                    iconClass: 'fa-solid fa-user-group',
-                    path: '',
+                    name: 'Add Member',
+                    iconClass: 'fa fa-user-plus',
+                    path: '/members/MembersForm',
                 },
                 {
                     sortOrder: 24,
-                    name: 'Archives',
-                    iconClass: 'fa-solid fa-archive',
-                    path: '',
+                    name: 'Visitors',
+                    iconClass: 'fa-solid fa-user-group',
                 },
                 {
                     sortOrder: 25,
+                    name: 'Archives',
+                    iconClass: 'fa-solid fa-archive',
+                },
+                {
+                    sortOrder: 26,
                     name:'Reports',
                     iconClass: 'fa-solid fa-file-lines',
-                    path: '',
                 },
             ]
         }
@@ -66,6 +69,10 @@ export class MenuService {
             }, undefined);
 
         return findInItems(this.menuItems);
+    }
+
+    getMenuItems(): MenuItem[] {
+        return this.menuItems;
     }
 
     dashboard(sortOrder: number): MenuItem {
