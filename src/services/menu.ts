@@ -19,7 +19,7 @@ export class MenuService {
             sortOrder: 10,
             name: 'Calendar',
             iconClass: 'bi bi-calendar3',
-            path: '/calendar'
+            path: '/calendar/Calendar'
         },
 
         {
