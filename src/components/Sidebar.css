@@ -25,12 +25,15 @@
   border-radius: 16px;
   background: #151a2d;
   color: #fff;
-  transition: width 0.3s ease, flex-basis 0.3s ease;
+  transition: width 0.3s ease, flex-basis 0.3s ease, padding 0.3s ease;
 }
 
+/* (83 - 52) / 2 = 15.5px -> eksaktong magkasya ang 52px na link */
 .sidebar.is-collapsed {
   flex-basis: 83px;
   width: 83px;
+  padding-left: 15.5px;
+  padding-right: 15.5px;
 }
 
 .sidebar-top {
@@ -84,12 +87,12 @@
 
 .is-collapsed .sidebar-top {
   justify-content: center;
+  padding: 0;
 }
 
 .sidebar-nav {
   flex: 1;
   margin-top: 40px;
-  overflow-y: auto;
 }
 
 .sidebar-list,
@@ -181,18 +184,28 @@
   outline-offset: 2px;
 }
 
-.is-collapsed .sidebar-label,
-.is-collapsed .sidebar-chevron {
+.is-collapsed .sidebar-label {
   width: 0;
   opacity: 0;
   overflow: hidden;
 }
 
+/* display: none para mawala rin ang margin-left: auto na tumutulak sa icon pakaliwa */
+.is-collapsed .sidebar-chevron {
+  display: none;
+  margin: 0;
+}
+
 .is-collapsed .sidebar-link {
   width: 52px;
   justify-content: center;
+  gap: 0;
   margin: 0 auto;
   padding: 0;
+}
+
+.is-collapsed .sidebar-sublist {
+  display: none;
 }
 
 .is-collapsed .sidebar-link::after {
@@ -234,6 +247,11 @@
     height: calc(100vh - 24px);
     min-height: 0;
     padding: 18px 12px;
+  }
+
+  .sidebar.is-collapsed {
+    padding-left: 15.5px;
+    padding-right: 15.5px;
   }
 
   .sidebar-nav {
