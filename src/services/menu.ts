@@ -54,6 +54,7 @@ export class MenuService {
                     sortOrder: 25,
                     name: 'Archives',
                     iconClass: 'bi bi-archive',
+                    path: '/members/MembersArchives',
                 },
                 {
                     sortOrder: 26,

@@ -78,10 +78,9 @@ export const memberExist = async (
   return !snapshot.empty
 }
 
-export async function getMembers() {
-  // const snapshot = await getDocs(collection(db, MEMBERS))
+export async function getMembers(isArchived: boolean) {
 
-  const q = query(collection(db, MEMBERS), where('IsArchived', '==', false))
+  const q = query(collection(db, MEMBERS), where('IsArchived', '==', isArchived))
   const snapshot = await getDocs(q)
 
   return snapshot.docs.map(d => ({ id: d.id, ...d.data() }))

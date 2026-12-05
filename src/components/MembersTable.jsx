@@ -14,9 +14,9 @@ import { formatDate } from '../utils/date'
 
 const MEMBER_SEARCH_FIELDS = ['firstName', 'middleName', 'lastName', 'email']
 
-export default function MembersTable() {
+export default function MembersTable({ isArchived = false }) {
     const navigate = useNavigate()
-    const { members, loading } = useMembers()
+    const { members, loading } = useMembers(isArchived)
     const [gender, setGender] = useState('')
     const { search, setSearch, results } = useSearch(members, MEMBER_SEARCH_FIELDS)
 
@@ -37,7 +37,7 @@ export default function MembersTable() {
     return (
         <div className="member-list">
             <div className="member-list-header">
-                <h2 className="member-list-title">Member List</h2>
+                {/* <h2 className="member-list-title">Member List</h2> */}
                 <SearchFilter
                     value={search}
                     onChange={setSearch}

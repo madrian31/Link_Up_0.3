@@ -7,6 +7,7 @@ import MembersAttendance from "../pages/attendance/MembersAttendance.tsx";
 
 import MembersForm from "../pages/members/MembersForm.tsx";
 import MembersList from "../pages/members/MembersList.tsx";
+import MembersArchives from "../pages/members/MembersArchives.tsx";
 
 export default function AppRoutes() {
   return (
@@ -18,6 +19,7 @@ export default function AppRoutes() {
         <Route path="members/MembersList" element={<MembersList />} />
         <Route path="members/MembersForm" element={<MembersForm />} />
         <Route path="members/MembersForm/:id" element={<MembersForm />} />
+        <Route path="members/MembersArchives" element={<MembersArchives />} />
         <Route path="attendance/MembersAttendance" element={<MembersAttendance />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
