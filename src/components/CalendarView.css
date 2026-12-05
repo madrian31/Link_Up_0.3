@@ -43,15 +43,32 @@
   transition: background 0.15s;
 }
 
-.cal-day:hover { background: var(--hover); }
-.cal-day:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.cal-day.out { color: var(--text-muted); opacity: 0.45; }
+.cal-day:hover { 
+  background: var(--hover); 
+}
+
+.cal-day:focus-visible { 
+  outline: 2px solid var(--focus); outline-offset: 2px; 
+}
+
+.cal-day.out { 
+  color: var(--text-muted); opacity: 0.45; 
+}
 
 /* Today: navy text only, no background */
-.cal-day.today { color: var(--navy); font-weight: 700; }
+.cal-day.today {
+  color: var(--navy);
+  font-weight: 700;
+  border: 1.5px solid var(--navy);
+}
 
 /* Selected: must stay below .today so it wins */
-.cal-day.sel { background: var(--navy); color: #fff; font-weight: 600; }
+.cal-day.sel { 
+  background: var(--hover); 
+  color: var(--navy); 
+  border: 1.5px solid var(--navy);
+  font-weight: 600; 
+}
 
 .cal-dot {
   width: 5px;
@@ -59,7 +76,9 @@
   border-radius: 50%;
   background: var(--focus);
 }
-.cal-day.sel .cal-dot { background: #fff; }
+.cal-day.sel .cal-dot { 
+  background: #fff; 
+}
 
 @media (max-width: 760px) {
   .cal { padding: 14px; }
