@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import App from "../App.jsx";
 
+import Dashboard from "../pages/dashboard/Dashboard.tsx";
 import MembersAttendance from "../pages/attendance/MembersAttendance.tsx";
 
 import MembersForm from "../pages/members/MembersForm.tsx";
@@ -10,6 +11,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<App />} />
+      <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/members/MembersList" element={<MembersList />} />
       <Route path="/members/MembersForm" element={<MembersForm />} />
       <Route path="/members/MembersForm/:id" element={<MembersForm />} />
