@@ -9,6 +9,9 @@
   --accent: #1f3a5f;
   --accent-hover: #162b47;
   --danger: #b42318;
+  --navy: #141b2d;      /* sidebar / selected state / Today button */
+  --hover: #eef1f6;     /* hover background */
+  --focus: #2563eb;     /* focus outline, today ring, event dots */
   --radius: 8px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }

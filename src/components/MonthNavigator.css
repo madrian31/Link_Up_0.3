@@ -1,23 +1,26 @@
+.month-navigator-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0 12px;
+}
+
+.month-navigator-container__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
 .month-navigator {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin: 16px 0 12px;
   padding: 4px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  font-family: inherit;
-}
-
-.month-navigator__label {
-  min-width: 140px;
-  padding: 0 12px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #151b2e;
-  user-select: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 
 .month-navigator__btn {
@@ -28,23 +31,42 @@
   height: 32px;
   padding: 0;
   background: transparent;
-  border: none;
-  border-radius: 7px;
-  color: #6b7280;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-muted);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .month-navigator__btn:hover {
-  background: #f3f4f6;
-  color: #151b2e;
+  background: var(--hover);
+  color: var(--text);
 }
 
 .month-navigator__btn:active {
-  background: #e5e7eb;
+  background: var(--border);
 }
 
-.month-navigator__btn:focus-visible {
-  outline: 2px solid #2563eb;
+.month-navigator__today {
+  height: 32px;
+  padding: 0 14px;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.month-navigator__today:hover {
+  background: var(--accent);
+}
+
+.month-navigator__btn:focus-visible,
+.month-navigator__today:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
