@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./CalendarView.css";
+import MonthNavigator from "./MonthNavigator";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -11,7 +12,6 @@ const isSame = (a, b) =>
 const toKey = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-// markedDates: optional array of "YYYY-MM-DD" strings to show an event dot
 export default function CalendarView({ onSelect, markedDates = [] }) {
   const today = new Date();
   const [selected, setSelected] = useState(today);
@@ -34,6 +34,8 @@ export default function CalendarView({ onSelect, markedDates = [] }) {
 
   return (
     <section className="cal" aria-label="Calendar">
+      
+      <MonthNavigator currentMonth={view} onMonthChange={setView} />
       <div className="cal-grid">
         {DAYS.map((d) => (
           <div key={d} className="cal-dow">{d}</div>
