@@ -7,15 +7,24 @@ import SearchFilter from './SearchFilter'
 import getSundaysPerMonth from '../utils/getSundaysPerMonth'
 import { toDateKey, formatDate } from '../utils/date'
 
+import MonthNavigation from "../components/MonthNavigator";
+
 import './MembersTable.css'
 import './SearchFilter.css'
 
 const MEMBER_SEARCH_FIELDS = ['firstName', 'middleName', 'lastName']
 
 export default function AttendanceTable() {
+    
     const { members } = useMembers()
     const { attendanceRecords, handleAttendanceChange, loading } = useAttendance()
     const [search, setSearch] = useState('')
+    const [currentMonth, setCurrentMonth] = useState(new Date())
+
+    
+   const handleMonthChange = (newMonth) => {
+        setCurrentMonth(newMonth)
+    }
 
     const filteredMembers = members.filter((member) =>
         MEMBER_SEARCH_FIELDS.some((field) =>
@@ -24,9 +33,8 @@ export default function AttendanceTable() {
     )
 
     const sundays = useMemo(() => {
-        const now = new Date()
-        return getSundaysPerMonth(now.getFullYear(), now.getMonth())
-    }, [])
+        return getSundaysPerMonth(currentMonth.getFullYear(), currentMonth.getMonth())
+    }, [currentMonth])
 
     // Lookup: "memberId_date" -> "Present" | "Absent"
     const statusMap = useMemo(() => {
@@ -41,7 +49,7 @@ export default function AttendanceTable() {
         try {
             await handleAttendanceChange(memberId, date, status)
         } catch {
-            alert('Hindi na-save ang attendance. Subukan ulit.')
+            alert('Attendance update failed.')
         }
     }
 
@@ -61,6 +69,7 @@ export default function AttendanceTable() {
                 </span>
             </div>
 
+<MonthNavigation currentMonth={currentMonth} onMonthChange={handleMonthChange} />
             <div className="member-table-wrapper">
                <table className="member-table">
                     <thead>
