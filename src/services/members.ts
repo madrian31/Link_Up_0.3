@@ -24,6 +24,7 @@ export interface MemberInput {
   phone: string
   birthday: string
   civilStatus: string
+  IsArchived?: boolean
 }
 
 const MEMBERS = 'Members'
@@ -41,6 +42,7 @@ const buildMemberData = (input: MemberInput) => ({
   phone: input.phone.trim(),
   birthday: input.birthday,
   age: computeAge(input.birthday),
+  IsArchived: false,
 })
 
 export async function getMemberById(id: string) {
@@ -77,6 +79,10 @@ export const memberExist = async (
 }
 
 export async function getMembers() {
-  const snapshot = await getDocs(collection(db, MEMBERS))
+  // const snapshot = await getDocs(collection(db, MEMBERS))
+
+  const q = query(collection(db, MEMBERS), where('IsArchived', '==', false))
+  const snapshot = await getDocs(q)
+
   return snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
 }
