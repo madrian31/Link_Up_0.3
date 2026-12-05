@@ -5,31 +5,8 @@ import './Sidebar.css'
 
 const menuService = new MenuService()
 
-const iconShapes = {
-  'fa fa-dashboard': <><rect x="3" y="3" width="7" height="8" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="15" width="7" height="6" rx="1" /></>,
-  'fa fa-users': <><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1" /></>,
-  'fa-solid fa-calendar-check': <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4l-2 7 2 2 4-5" /></>,
-  'fa fa-user-plus': <><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a6 6 0 0 1 12 0v1M19 8v6M16 11h6" /></>,
-  'fa-solid fa-user-group': <><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2" /><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 15a4 4 0 0 1 5 4v1" /></>,
-  'fa-solid fa-archive': <><rect x="3" y="4" width="18" height="5" rx="1" /><path d="M5 9v11h14V9M10 13h4" /></>,
-  'fa-solid fa-file-lines': <><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6" /></>,
-}
-
 function MenuIcon({ iconClass }) {
-  return (
-    <svg
-      className="sidebar-icon"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {iconShapes[iconClass] ?? <circle cx="12" cy="12" r="8" />}
-    </svg>
-  )
+  return <i className={`${iconClass || 'bi bi-circle'} sidebar-icon`} aria-hidden="true" />
 }
 
 export default function Sidebar() {

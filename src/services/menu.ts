@@ -1,4 +1,3 @@
-
 export interface MenuItem {
     sortOrder: number;
     name: string;
@@ -12,46 +11,54 @@ export class MenuService {
         {
             sortOrder: 1,
             name: 'Dashboard',
-            iconClass: 'fa fa-dashboard',
+            iconClass: 'bi bi-grid-1x2',
             path: '/dashboard'
+        },
+
+        {
+            sortOrder: 10,
+            name: 'Calendar',
+            iconClass: 'bi bi-calendar3',
+            path: '/calendar'
         },
 
         {
             sortOrder: 20,
             name: 'Members',
-            iconClass: 'fa fa-users',subMenuItems: [
+            iconClass: 'bi bi-people',
+            subMenuItems: [
                 {
                     sortOrder: 21,
                     name: 'All Members',
-                    iconClass: 'fa fa-users',
+                    iconClass: 'bi bi-people',
                     path: '/members/MembersList',
                 },
                 {
                     sortOrder: 22,
                     name: 'Attendance',
-                    iconClass: 'fa-solid fa-calendar-check',
+                    iconClass: 'bi bi-calendar-check',
                     path: '/attendance/MembersAttendance',
                 },
                 {
                     sortOrder: 23,
                     name: 'Add Member',
-                    iconClass: 'fa fa-user-plus',
+                    iconClass: 'bi bi-person-plus',
                     path: '/members/MembersForm',
                 },
                 {
                     sortOrder: 24,
                     name: 'Visitors',
-                    iconClass: 'fa-solid fa-user-group',
+                    iconClass: 'bi bi-person-lines-fill',
                 },
                 {
                     sortOrder: 25,
                     name: 'Archives',
-                    iconClass: 'fa-solid fa-archive',
+                    iconClass: 'bi bi-archive',
                 },
                 {
                     sortOrder: 26,
-                    name:'Reports',
-                    iconClass: 'fa-solid fa-file-lines',
+                    name: 'Reports',
+                    iconClass: 'bi bi-file-earmark-text',
                 },
             ]
         }
