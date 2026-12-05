@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./CalendarView.css";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 

@@ -85,3 +85,10 @@ export async function getMembers(isArchived: boolean) {
 
   return snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
 }
+
+export async function archiveMember(id: string) {
+  await updateDoc(doc(db, MEMBERS, id), {
+    IsArchived: true,
+    updatedAt: Timestamp.now(),
+  })
+}

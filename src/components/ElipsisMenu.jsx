@@ -3,12 +3,13 @@ import './ElipsisMenu.css'
 
 const MENU_WIDTH = 140
 
-export default function ElipsisMenu({ onEdit, onDelete }) {
+export default function ElipsisMenu({ onEdit, onArchive }) {
     const [open, setOpen] = useState(false)
     const [pos, setPos] = useState({ top: 0, left: 0 })
     const buttonRef = useRef(null)
     const menuRef = useRef(null)
 
+    
     const toggle = () => {
         if (!open) {
             const rect = buttonRef.current.getBoundingClientRect()
@@ -18,30 +19,30 @@ export default function ElipsisMenu({ onEdit, onDelete }) {
     }
 
     useEffect(() => {
-        if (!open) return
+    if (!open) return
 
-        const handleOutsideClick = (e) => {
-            if (
-                menuRef.current?.contains(e.target) ||
-                buttonRef.current?.contains(e.target)
-            ) return
-            setOpen(false)
-        }
-        const handleKey = (e) => e.key === 'Escape' && setOpen(false)
-        const close = () => setOpen(false)
+    const handleOutsideClick = (e) => {
+        if (
+            menuRef.current?.contains(e.target) ||
+            buttonRef.current?.contains(e.target)
+        ) return
+        setOpen(false)
+    }
+    const handleKey = (e) => e.key === 'Escape' && setOpen(false)
+    const close = () => setOpen(false)
 
-        document.addEventListener('mousedown', handleOutsideClick)
-        document.addEventListener('keydown', handleKey)
-        window.addEventListener('scroll', close, true)
-        window.addEventListener('resize', close)
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('keydown', handleKey)
+    window.addEventListener('scroll', close, true)
+    window.addEventListener('resize', close)
 
-        return () => {
-            document.removeEventListener('mousedown', handleOutsideClick)
-            document.removeEventListener('keydown', handleKey)
-            window.removeEventListener('scroll', close, true)
-            window.removeEventListener('resize', close)
-        }
-    }, [open])
+    return () => {
+        document.removeEventListener('mousedown', handleOutsideClick)
+        document.removeEventListener('keydown', handleKey)
+        window.removeEventListener('scroll', close, true)
+        window.removeEventListener('resize', close)
+    }
+}, [open])
 
     const handleSelect = (action) => {
         setOpen(false)
@@ -84,9 +85,9 @@ export default function ElipsisMenu({ onEdit, onDelete }) {
                     <button
                         type="button"
                         role="menuitem"
-                        onClick={() => handleSelect(onDelete)}
+                        onClick={() => handleSelect(onArchive)}
                     >
-                        Delete
+                        Archive
                     </button>
                 </div>
             )}
