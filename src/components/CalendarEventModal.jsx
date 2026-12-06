@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./CalendarEventModal.css";
+import useCalendar from "../hooks/useCalendar";
 
 const DEFAULT_CATEGORIES = ["Meeting", "Training", "Holiday", "Deadline", "Other"];
 
