@@ -4,7 +4,7 @@ import {
     getAllAttendanceRecords,
     addAttendanceRecord,
     updateAttendanceRecord,
-} from '../services/attendance'
+} from '../services/attendanceService'
 
 type AttendanceStatus = 'Present' | 'Absent'
 

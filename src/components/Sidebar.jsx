@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import MenuService from '../services/menu.ts'
+import MenuService from '../services/menuService'
 import './Sidebar.css'
 
 const menuService = new MenuService()

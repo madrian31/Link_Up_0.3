@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getMembers, archiveMember as archiveMemberService, unarchiveMember as unarchiveMemberService } from '../services/members'
+import { getMembers, archiveMember as archiveMemberService, unarchiveMember as unarchiveMemberService } from '../services/membersService'
 import type { Member } from '../types/types'
 
 export function useMembers(isArchived: boolean = false) {
