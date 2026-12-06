@@ -11,15 +11,6 @@ const emptyForm = (date = "") => ({
   endTime: "",
 });
 
-/**
- * Props:
- *  - isOpen: boolean
- *  - onClose: () => void
- *  - onSave: (event) => void   -> { name, date, category, startTime, endTime }
- *  - initialData: object | null  (pass existing event to edit)
- *  - defaultDate: "YYYY-MM-DD"   (e.g. the day clicked on the calendar)
- *  - categories: string[]
- */
 export default function CalendarEventModal({
   isOpen,
   onClose,
