@@ -42,14 +42,17 @@ export default function CalendarView({ onSelect, markedDates = [] }) {
 
   return (
     <section className="cal" aria-label="Calendar">
-      <MonthNavigator currentMonth={view} onMonthChange={setView} />
-       <button
-          type="button"
-          className="new-event-btn"
-          onClick={() => openNewEvent()}
-        >
-          + New Event
-        </button>
+      
+      <div className="cal-header">
+        <MonthNavigator currentMonth={view} onMonthChange={setView} />
+          <button
+              type="button"
+              className="new-event-btn"
+              onClick={() => openNewEvent()}
+            >
+              + New Event
+          </button>
+      </div>
 
       <div className="cal-grid">
         {DAYS.map((d) => (
