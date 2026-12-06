@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import "./EventModal.css";
+import "./CalendarEventModal.css";
 
 const DEFAULT_CATEGORIES = ["Meeting", "Training", "Holiday", "Deadline", "Other"];
 
@@ -20,7 +20,7 @@ const emptyForm = (date = "") => ({
  *  - defaultDate: "YYYY-MM-DD"   (e.g. the day clicked on the calendar)
  *  - categories: string[]
  */
-export default function EventModal({
+export default function CalendarEventModal({
   isOpen,
   onClose,
   onSave,

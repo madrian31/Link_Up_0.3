@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./CalendarView.css";
 import MonthNavigator from "./MonthNavigator";
-import EventModal from "./EventModal";
+import EventModal from "./CalendarEventModal";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -14,11 +14,11 @@ const toKey = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 export default function CalendarView({ onSelect, markedDates = [] }) {
-  const today = new Date();
-  const [selected, setSelected] = useState(null);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState("");
-  const [view, setView] = useState(
+    const today = new Date();
+    const [selected, setSelected] = useState(null);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [selectedDate, setSelectedDate] = useState("");
+    const [view, setView] = useState(
     new Date(today.getFullYear(), today.getMonth(), 1)
   );
 
@@ -84,8 +84,6 @@ export default function CalendarView({ onSelect, markedDates = [] }) {
         onClose={() => setModalOpen(false)}
         defaultDate={selectedDate}
         onSave={(event) => {
-          // { name, date, category, startTime, endTime }
-          console.log(event);
           setModalOpen(false);
         }}
       />

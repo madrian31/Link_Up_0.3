@@ -1,5 +1,4 @@
 import CalendarView from "../../components/CalendarView";
-import MonthNavigation from "../../components/MonthNavigator";
 
 export default function Calendar() {
     return (
