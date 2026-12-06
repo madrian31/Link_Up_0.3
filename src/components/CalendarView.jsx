@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./CalendarView.css";
 import MonthNavigator from "./MonthNavigator";
+import EventModal from "./EventModal";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -15,6 +16,8 @@ const toKey = (d) =>
 export default function CalendarView({ onSelect, markedDates = [] }) {
   const today = new Date();
   const [selected, setSelected] = useState(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState("");
   const [view, setView] = useState(
     new Date(today.getFullYear(), today.getMonth(), 1)
   );
@@ -32,9 +35,21 @@ export default function CalendarView({ onSelect, markedDates = [] }) {
     onSelect?.(d);
   };
 
+  const openNewEvent = () => {
+    setSelectedDate(toKey(selected || today));
+    setModalOpen(true);
+  }
+
   return (
     <section className="cal" aria-label="Calendar">
       <MonthNavigator currentMonth={view} onMonthChange={setView} />
+       <button
+          type="button"
+          className="new-event-btn"
+          onClick={() => openNewEvent()}
+        >
+          + New Event
+        </button>
 
       <div className="cal-grid">
         {DAYS.map((d) => (
@@ -60,6 +75,18 @@ export default function CalendarView({ onSelect, markedDates = [] }) {
           );
         })}
       </div>
+
+      <EventModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        defaultDate={selectedDate}
+        onSave={(event) => {
+          // { name, date, category, startTime, endTime }
+          console.log(event);
+          setModalOpen(false);
+        }}
+      />
+
     </section>
   );
 }
