@@ -9,3 +9,5 @@ export interface CalendarEvent {
   endTime: string; // Format: HH:mm
   createdAt: Timestamp;
 }
+
+export type CalendarEventInput = Omit<CalendarEvent, 'id' | 'createdAt'>;
