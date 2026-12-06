@@ -1,0 +1,11 @@
+import type {Timestamp} from 'firebase/firestore';
+
+export interface CalendarEvent {
+  id: string;
+  name: string;
+  date: string; // Format: YYYY-MM-DD
+  category: string;
+  startTime: string; // Format: HH:mm
+  endTime: string; // Format: HH:mm
+  createdAt: Timestamp;
+}
