@@ -9,3 +9,27 @@
     line-height: 1.2;
     font-weight: 700;
 } */
+.calendar-page {
+  width: 100%;
+}
+
+.calendar-page__title {
+  margin: 0 0 18px;
+  color: #141a2e;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.calendar-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Sa maliit na screen, ibaba ang sidebar */
+@media (max-width: 1100px) {
+  .calendar-layout {
+    flex-direction: column;
+  }
+}
