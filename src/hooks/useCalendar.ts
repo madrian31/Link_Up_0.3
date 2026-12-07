@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { CalendarEvent, CalendarEventInput } from '../types/calendar'
-import { addCalendarEvent } from '../services/calendarServices'
+import { addCalendarEvent, getCalendarEvents } from '../services/calendarServices'
 
 export default function useAddEvents() {
   const [calendarEvents, setCalendarEvents] = useState<CalendarEvent[]>([])
@@ -23,4 +23,26 @@ export default function useAddEvents() {
   }, [])
 
   return { calendarEvents, saving, error, handleAddEvent }
+}
+
+export function useGetEvents() {
+  const [calendarEvents, setCalendarEvents] = useState<CalendarEvent[]>([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<Error | null>(null)
+
+  const fetchEvents = useCallback(async () => {
+    try {
+      setLoading(true)
+      setError(null)
+      const events = await getCalendarEvents()
+      setCalendarEvents(events)
+    } catch (err) {
+      console.error('Error fetching calendar events:', err)
+      setError(err as Error)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  return { calendarEvents, loading, error, fetchEvents }
 }

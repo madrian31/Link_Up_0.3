@@ -21,3 +21,12 @@ export async function addCalendarEvent(
   const docRef = await addDoc(collection(db, COLLECTION), { ...data, createdAt })
   return { id: docRef.id, ...data, createdAt }
 }
+
+export async function getCalendarEvents(): Promise<CalendarEvent[]> {
+  const querySnapshot = await getDocs(collection(db, COLLECTION))
+  const events: CalendarEvent[] = []
+  querySnapshot.forEach((doc) => {
+    events.push({ id: doc.id, ...doc.data() } as CalendarEvent)
+  })
+  return events
+}
