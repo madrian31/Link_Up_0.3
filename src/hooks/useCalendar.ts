@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import type { CalendarEvent, CalendarEventInput } from '../types/calendar'
 import { addCalendarEvent } from '../services/calendarServices'
 
-export default function useCalendar() {
+export default function useAddEvents() {
   const [calendarEvents, setCalendarEvents] = useState<CalendarEvent[]>([])
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<Error | null>(null)

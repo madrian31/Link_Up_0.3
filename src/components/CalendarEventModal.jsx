@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./CalendarEventModal.css";
-import useCalendar from "../hooks/useCalendar";
+import useAddEvents from "../hooks/useCalendar";
 
 const DEFAULT_CATEGORIES = ["Meeting", "Training", "Holiday", "Deadline", "Other"];
 
@@ -24,6 +24,8 @@ export default function CalendarEventModal({
   const [errors, setErrors] = useState({});
   const nameRef = useRef(null);
   const isEdit = Boolean(initialData);
+
+  const{ handleAddEvent, saving,error } = useAddEvents();
 
   // Reset form whenever the modal opens
   useEffect(() => {
@@ -63,10 +65,16 @@ export default function CalendarEventModal({
     return Object.keys(er).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
-    onSave({ ...form, name: form.name.trim() });
+    try {
+      const payload = { ...form,name: form.name.trim() };
+      await handleAddEvent(payload);
+      onClose();
+    } catch (err) {
+      console.error("Error adding calendar event:", err);
+    }
   };
 
   return (
@@ -174,12 +182,14 @@ export default function CalendarEventModal({
             </div>
           </div>
 
+          {error && <p className="em-error"> Adding event Error: {error.message}</p>}
+
           <div className="em-actions">
             <button type="button" className="em-btn em-btn-ghost" onClick={onClose}>
               Cancel
             </button>
-            <button type="submit" className="em-btn em-btn-primary">
-              {isEdit ? "Save changes" : "Add event"}
+            <button type="submit" className="em-btn em-btn-primary" disabled={saving}>
+              {saving ? "Saving..." : isEdit ? "Save changes" : "Add event"}
             </button>
           </div>
         </form>
