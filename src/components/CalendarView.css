@@ -2,8 +2,9 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 24px;
-  max-width: 900px;
+  width: 100%;
+  max-width: 760px;
+  padding: 20px 24px 24px;
   color: var(--text);
 }
 
@@ -13,8 +14,8 @@
 
 .cal-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: 6px;
 }
 
 .cal-dow {
@@ -22,14 +23,17 @@
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 600;
-  padding: 8px 0;
+  height: 38px;
+  line-height: 38px;
 }
 
 .cal-day {
-  aspect-ratio: 1.25 / 1;
-  min-height: 56px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -85,9 +89,49 @@
   align-items: center;
   justify-content: space-between; 
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
+}
+
+.cal-header .month-navigator-container {
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin: 0;
+}
+
+.cal-header .month-navigator {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.cal-header .month-navigator-container__title {
+  font-size: 15px;
 }
 
 @media (max-width: 760px) {
-  .cal { padding: 14px; }
+  .cal {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .cal-dow {
+    font-size: 12px;
+  }
+
+  .cal-day {
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    font-size: 13px;
+  }
+
+  .cal-header {
+    align-items: flex-start;
+  }
+
+  .cal-header .month-navigator-container {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
 }

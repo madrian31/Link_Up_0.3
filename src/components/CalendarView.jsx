@@ -83,7 +83,7 @@ export default function CalendarView({ onSelect, markedDates = [] }) {
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         defaultDate={selectedDate}
-        onSave={(event) => {
+        onSave={() => {
           setModalOpen(false);
         }}
       />

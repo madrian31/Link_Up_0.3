@@ -30,10 +30,12 @@ export default function CalendarEventModal({
   // Reset form whenever the modal opens
   useEffect(() => {
     if (!isOpen) return;
-    setForm(initialData ? { ...emptyForm(), ...initialData } : emptyForm(defaultDate));
-    setErrors({});
-    const t = setTimeout(() => nameRef.current?.focus(), 0);
-    return () => clearTimeout(t);
+    const reset = setTimeout(() => {
+      setForm(initialData ? { ...emptyForm(), ...initialData } : emptyForm(defaultDate));
+      setErrors({});
+      nameRef.current?.focus();
+    }, 0);
+    return () => clearTimeout(reset);
   }, [isOpen, initialData, defaultDate]);
 
   // Close on Escape
@@ -73,7 +75,6 @@ export default function CalendarEventModal({
       await handleAddEvent(payload);
       onSave?.(payload);
       alert("Event added successfully!");
-      onSave?.(payload);
       onClose();
     } catch (err) {
       console.error("Error adding calendar event:", err);

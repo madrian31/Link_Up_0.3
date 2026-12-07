@@ -1,14 +1,11 @@
 import CalendarView from "../../components/CalendarView";
+import "./Calendar.css";
 
 export default function Calendar() {
     return (
-        <div className="container-fluid">
-            <div className="row">
-                <div className="col-12">
-                    <h1>Calendar</h1>
-                    <CalendarView />
-                </div>
-            </div>
-        </div>
+        <main className="calendar-page">
+            <h1 className="calendar-page__title">Calendar</h1>
+            <CalendarView />
+        </main>
     );
 }
