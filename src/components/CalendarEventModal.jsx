@@ -71,11 +71,16 @@ export default function CalendarEventModal({
     try {
       const payload = { ...form,name: form.name.trim() };
       await handleAddEvent(payload);
+      onSave?.(payload);
+      alert("Event added successfully!");
+      onSave?.(payload);
       onClose();
     } catch (err) {
       console.error("Error adding calendar event:", err);
     }
+    
   };
+
 
   return (
     <div
