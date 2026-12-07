@@ -1,0 +1,121 @@
+.events-sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-self: flex-start;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.events-sidebar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.events-sidebar__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #131a2c;
+}
+
+.events-sidebar__subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.events-sidebar__add {
+  background: #131a2c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.events-sidebar__add:hover { opacity: 0.85; }
+
+.events-sidebar__section {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.events-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.events-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #f7f8fa;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.events-item:hover {
+  background: #fff;
+  border-color: #131a2c;
+}
+
+.events-item__date {
+  width: 44px;
+  height: 48px;
+  flex-shrink: 0;
+  background: #131a2c;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+.events-item__month { font-size: 10px; text-transform: uppercase; opacity: 0.75; }
+.events-item__day { font-size: 16px; font-weight: 700; }
+
+.events-item__info { display: flex; flex-direction: column; min-width: 0; }
+.events-item__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #131a2c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.events-item__meta { font-size: 12px; color: #6b7280; margin-top: 2px; }
+
+.events-sidebar__empty {
+  margin: 0;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+@media (max-width: 1100px) {
+  .events-sidebar { width: 100%; max-height: none; }
+}
