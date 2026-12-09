@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./CalendarView.css";
-import MonthNavigator from "./MonthNavigator";
+import MonthNavigator from "../MonthNavigator";
 import EventModal from "./CalendarEventModal";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

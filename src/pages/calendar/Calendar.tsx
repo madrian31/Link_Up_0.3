@@ -1,6 +1,6 @@
 import { useState } from "react";
-import CalendarView from "../../components/CalendarView";
-import CalendarEventsSidebar from "../../components/CalendarEventsSidebar";
+import CalendarView from "../../components/Calendar/CalendarView";
+import CalendarEventsSidebar from "../../components/Calendar/CalendarEventsSidebar";
 import { useGetEvents } from "../../hooks/useCalendar";
 import "./Calendar.css";
 

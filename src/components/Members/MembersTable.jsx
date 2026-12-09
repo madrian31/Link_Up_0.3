@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { useMembers, useArchiveMember } from '../hooks/useMembers'
-import { useSearch } from '../hooks/useSearch'
+import { useMembers, useArchiveMember } from '../../hooks/useMembers'
+import { useSearch } from '../../hooks/useSearch'
 
 import SearchFilter from './SearchFilter'
 import ElipsisMenu from './ElipsisMenu'
@@ -10,7 +10,7 @@ import ElipsisMenu from './ElipsisMenu'
 import './MembersTable.css'
 import './SearchFilter.css'
 
-import { formatDate } from '../utils/date'
+import { formatDate } from '../../utils/date'
 
 const MEMBER_SEARCH_FIELDS = ['firstName', 'middleName', 'lastName', 'email']
 

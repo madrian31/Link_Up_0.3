@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { addMember, memberExist, getMemberById, updateMember } from '../services/membersService'
-import { computeAge } from '../utils/age'
+import { addMember, memberExist, getMemberById, updateMember } from '../../services/membersService'
+import { computeAge } from '../../utils/age'
 import './MemberForm.css'
 
 const initialForm = {

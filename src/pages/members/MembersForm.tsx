@@ -1,4 +1,4 @@
-import MemberForm from "../../components/MemberForm";
+import MemberForm from "../../components/Members/MemberForm";
 import { useParams } from "react-router-dom";
 
 export default function MembersForm() {

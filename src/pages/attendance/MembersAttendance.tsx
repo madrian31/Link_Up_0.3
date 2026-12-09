@@ -1,4 +1,4 @@
-import AttendanceTable from "../../components/AttendanceTable";
+import AttendanceTable from "../../components/Attendance/AttendanceTable";
 
 export default function MembersAttendance() {
   return (

@@ -1,16 +1,16 @@
 import { useState, useMemo } from 'react'
-import { useMembers } from '../hooks/useMembers'
-import useAttendance from '../hooks/useAttendance'
+import { useMembers } from '../../hooks/useMembers'
+import useAttendance from '../../hooks/useAttendance'
 
-import SearchFilter from './SearchFilter'
+import SearchFilter from '../Members/SearchFilter'
 
-import getSundaysPerMonth from '../utils/getSundaysPerMonth'
-import { toDateKey, formatDate } from '../utils/date'
+import getSundaysPerMonth from '../../utils/getSundaysPerMonth'
+import { toDateKey, formatDate } from '../../utils/date'
 
-import MonthNavigation from "../components/MonthNavigator";
+import MonthNavigation from "../MonthNavigator";
 
-import './MembersTable.css'
-import './SearchFilter.css'
+import '../Members/MembersTable.css'
+import '../Members/SearchFilter.css'
 
 const MEMBER_SEARCH_FIELDS = ['firstName', 'middleName', 'lastName']
 

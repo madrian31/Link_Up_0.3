@@ -3,7 +3,7 @@ import "./CalendarEventModal.css";
 import useAddEvents, {
   useUpdateEvent,
   useDeleteEvent, 
-} from "../hooks/useCalendar";
+} from "../../hooks/useCalendar";
 
 const DEFAULT_CATEGORIES = ["Meeting", "Training", "Holiday", "Deadline", "Other"];
 

@@ -1,5 +1,5 @@
 
-import MembersTable from "../../components/MembersTable";
+import MembersTable from "../../components/Members/MembersTable";
 
 export default function MembersArchives() {
     return (

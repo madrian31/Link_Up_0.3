@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { toDateKey } from "../utils/date";
+import { toDateKey } from "../../utils/date";
 import "./CalendarEventsSidebar.css";
 import CalendarEventModal from "./CalendarEventModal";
 
