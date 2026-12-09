@@ -23,6 +23,7 @@ export default function Calendar() {
           selectedDate={selectedDate}
           loading={loading}
           error={error}
+          onAddEvent={fetchEvents}
         />
       </div>
     </main>
