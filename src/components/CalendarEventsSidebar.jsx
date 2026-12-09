@@ -1,10 +1,11 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { toDateKey } from "../utils/date";
 import "./CalendarEventsSidebar.css";
+import CalendarEventModal from "./CalendarEventModal";
 
 const toDate = (value) => {
   if (!value) return null;
-  if (typeof value.toDate === "function") return value.toDate(); 
+  if (typeof value.toDate === "function") return value.toDate();
   if (value instanceof Date) return value;
   const d = new Date(value.length === 10 ? `${value}T00:00:00` : value);
   return isNaN(d) ? null : d;
@@ -15,7 +16,6 @@ const formatTimeRange = (event) =>
     ? `${event.startTime}${event.endTime ? ` – ${event.endTime}` : ""}`
     : null;
 
-/** @param {CalendarEventsSidebarProps} props */
 export default function CalendarEventsSidebar(props) {
   const {
     events = [],
@@ -25,6 +25,8 @@ export default function CalendarEventsSidebar(props) {
     loading = false,
     error = null,
   } = props;
+
+  const [activeEvent, setActiveEvent] = useState(null);
 
   const activeDate = selectedDate ?? new Date();
   const selectedKey = toDateKey(activeDate);
@@ -46,6 +48,13 @@ export default function CalendarEventsSidebar(props) {
     };
   }, [events, selectedKey]);
 
+  const handleItemClick = (event) => {
+    setActiveEvent(event);   
+    onEventClick?.(event);  
+  };
+
+  const closeModal = () => setActiveEvent(null);
+
   const renderItem = (event) => {
     const meta = [formatTimeRange(event), event.location]
       .filter(Boolean)
@@ -56,7 +65,7 @@ export default function CalendarEventsSidebar(props) {
         <button
           type="button"
           className="events-item"
-          onClick={() => onEventClick?.(event)}
+          onClick={() => handleItemClick(event)}
         >
           <div className="events-item__date">
             <span className="events-item__month">
@@ -65,7 +74,9 @@ export default function CalendarEventsSidebar(props) {
             <span className="events-item__day">{event._date.getDate()}</span>
           </div>
           <div className="events-item__info">
-            <span className="events-item__title">{event.name ?? event.title ?? "Untitled event"}</span>
+            <span className="events-item__title">
+              {event.name ?? event.title ?? "Untitled event"}
+            </span>
             {meta && <span className="events-item__meta">{meta}</span>}
           </div>
         </button>
@@ -86,15 +97,6 @@ export default function CalendarEventsSidebar(props) {
             })}
           </p>
         </div>
-        {onAddEvent && (
-          <button
-            type="button"
-            className="events-sidebar__add"
-            onClick={onAddEvent}
-          >
-            + Add
-          </button>
-        )}
       </div>
 
       {error && (
@@ -124,6 +126,13 @@ export default function CalendarEventsSidebar(props) {
           <p className="events-sidebar__empty">No Upcoming Events</p>
         )}
       </section>
+
+      <CalendarEventModal
+        isOpen={Boolean(activeEvent)}
+        onClose={closeModal}
+        onSave={onAddEvent}
+        initialData={activeEvent}
+      />
     </aside>
   );
 }
