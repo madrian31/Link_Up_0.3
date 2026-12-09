@@ -9,10 +9,17 @@ import {
   where,
   query,Timestamp 
 } from 'firebase/firestore'
+import type { QuerySnapshot } from 'firebase/firestore'
 
 import { db } from '../firebase/firebase'
 
 const COLLECTION = 'CalendarEvents' 
+
+function mapCalendarEvents(querySnapshot: QuerySnapshot): CalendarEvent[] {
+  return querySnapshot.docs.map(
+    (eventDoc) => ({ id: eventDoc.id, ...eventDoc.data() }) as CalendarEvent
+  )
+}
 
 export async function addCalendarEvent(
   data: CalendarEventInput
@@ -24,9 +31,5 @@ export async function addCalendarEvent(
 
 export async function getCalendarEvents(): Promise<CalendarEvent[]> {
   const querySnapshot = await getDocs(collection(db, COLLECTION))
-  const events: CalendarEvent[] = []
-  querySnapshot.forEach((doc) => {
-    events.push({ id: doc.id, ...doc.data() } as CalendarEvent)
-  })
-  return events
+  return mapCalendarEvents(querySnapshot)
 }

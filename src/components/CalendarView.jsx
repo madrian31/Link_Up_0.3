@@ -13,7 +13,11 @@ const isSame = (a, b) =>
 const toKey = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-export default function CalendarView({ onSelect, markedDates = [] }) {
+export default function CalendarView({
+  onSelect,
+  markedDates = [],
+  onEventsChanged,
+}) {
     const today = new Date();
     const [selected, setSelected] = useState(null);
     const [modalOpen, setModalOpen] = useState(false);
@@ -84,6 +88,7 @@ export default function CalendarView({ onSelect, markedDates = [] }) {
         onClose={() => setModalOpen(false)}
         defaultDate={selectedDate}
         onSave={() => {
+          void onEventsChanged?.();
           setModalOpen(false);
         }}
       />

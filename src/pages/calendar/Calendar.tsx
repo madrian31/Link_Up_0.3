@@ -1,13 +1,12 @@
 import { useState } from "react";
 import CalendarView from "../../components/CalendarView";
 import CalendarEventsSidebar from "../../components/CalendarEventsSidebar";
+import { useGetEvents } from "../../hooks/useCalendar";
 import "./Calendar.css";
 
 export default function Calendar() {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-
-  // Pansamantala: palitan ng Firebase data mo (tingnan ang tala sa baba)
-  const events: any[] = [];
+  const { calendarEvents, loading, error, fetchEvents } = useGetEvents();
 
   return (
     <main className="calendar-page">
@@ -16,11 +15,14 @@ export default function Calendar() {
       <div className="calendar-layout">
         <CalendarView
           onSelect={setSelectedDate}
-          markedDates={events.map((e) => e.date)}
+          markedDates={calendarEvents.map((event) => event.date)}
+          onEventsChanged={fetchEvents}
         />
         <CalendarEventsSidebar
-          events={events}
+          events={calendarEvents}
           selectedDate={selectedDate}
+          loading={loading}
+          error={error}
         />
       </div>
     </main>

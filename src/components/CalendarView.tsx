@@ -13,6 +13,7 @@ const toKey = (d: Date) =>
 type CalendarViewProps = {
   onSelect?: (date: Date) => void;
   markedDates?: string[];
+  onEventsChanged?: () => void | Promise<void>;
 };
 
 export default function CalendarView({ onSelect, markedDates = [] }: CalendarViewProps) {

@@ -1,65 +1,77 @@
 import { useMemo } from "react";
+import { toDateKey } from "../utils/date";
 import "./CalendarEventsSidebar.css";
 
-// Sinusuportahan: Date, "YYYY-MM-DD" string, o Firestore Timestamp
 const toDate = (value) => {
   if (!value) return null;
-  if (typeof value.toDate === "function") return value.toDate();
+  if (typeof value.toDate === "function") return value.toDate(); 
   if (value instanceof Date) return value;
   const d = new Date(value.length === 10 ? `${value}T00:00:00` : value);
   return isNaN(d) ? null : d;
 };
 
-const isSameDay = (a, b) =>
-  a.getFullYear() === b.getFullYear() &&
-  a.getMonth() === b.getMonth() &&
-  a.getDate() === b.getDate();
+const formatTimeRange = (event) =>
+  event.startTime
+    ? `${event.startTime}${event.endTime ? ` – ${event.endTime}` : ""}`
+    : null;
 
-export default function CalendarEventsSidebar({
-  events = [],
-  selectedDate = new Date(),
-  onEventClick,
-  onAddEvent,
-}) {
+/** @param {CalendarEventsSidebarProps} props */
+export default function CalendarEventsSidebar(props) {
+  const {
+    events = [],
+    selectedDate,
+    onEventClick,
+    onAddEvent,
+    loading = false,
+    error = null,
+  } = props;
+
+  const activeDate = selectedDate ?? new Date();
+  const selectedKey = toDateKey(activeDate);
+
   const { dayEvents, upcoming } = useMemo(() => {
     const withDates = events
       .map((e) => ({ ...e, _date: toDate(e.date) }))
       .filter((e) => e._date)
+      .map((e) => ({ ...e, _key: toDateKey(e._date) }))
       .sort((a, b) => a._date - b._date);
 
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
+    const todayKey = toDateKey(new Date());
 
     return {
-      dayEvents: withDates.filter((e) => isSameDay(e._date, selectedDate)),
+      dayEvents: withDates.filter((e) => e._key === selectedKey),
       upcoming: withDates
-        .filter((e) => e._date >= startOfToday && !isSameDay(e._date, selectedDate))
+        .filter((e) => e._key >= todayKey && e._key !== selectedKey)
         .slice(0, 5),
     };
-  }, [events, selectedDate]);
+  }, [events, selectedKey]);
 
-  const renderItem = (event) => (
-    <li key={event.id}>
-      <button className="events-item" onClick={() => onEventClick?.(event)}>
-        <div className="events-item__date">
-          <span className="events-item__month">
-            {event._date.toLocaleDateString("en-US", { month: "short" })}
-          </span>
-          <span className="events-item__day">{event._date.getDate()}</span>
-        </div>
-        <div className="events-item__info">
-          <span className="events-item__title">{event.title}</span>
-          {(event.startTime || event.location) && (
-            <span className="events-item__meta">
-              {[event.startTime && `${event.startTime}${event.endTime ? ` – ${event.endTime}` : ""}`, event.location]
-                .filter(Boolean)
-                .join(" • ")}
+  const renderItem = (event) => {
+    const meta = [formatTimeRange(event), event.location]
+      .filter(Boolean)
+      .join(" • ");
+
+    return (
+      <li key={event.id}>
+        <button
+          type="button"
+          className="events-item"
+          onClick={() => onEventClick?.(event)}
+        >
+          <div className="events-item__date">
+            <span className="events-item__month">
+              {event._date.toLocaleDateString("en-US", { month: "short" })}
             </span>
-          )}
-        </div>
-      </button>
-    </li>
-  );
+            <span className="events-item__day">{event._date.getDate()}</span>
+          </div>
+          <div className="events-item__info">
+            <span className="events-item__title">{event.name ?? event.title ?? "Untitled event"}</span>
+            {meta && <span className="events-item__meta">{meta}</span>}
+          </div>
+        </button>
+      </li>
+    );
+  };
 
   return (
     <aside className="events-sidebar">
@@ -67,7 +79,7 @@ export default function CalendarEventsSidebar({
         <div>
           <h2 className="events-sidebar__title">Events</h2>
           <p className="events-sidebar__subtitle">
-            {selectedDate.toLocaleDateString("en-US", {
+            {activeDate.toLocaleDateString("en-US", {
               weekday: "long",
               month: "long",
               day: "numeric",
@@ -75,15 +87,27 @@ export default function CalendarEventsSidebar({
           </p>
         </div>
         {onAddEvent && (
-          <button className="events-sidebar__add" onClick={onAddEvent}>
+          <button
+            type="button"
+            className="events-sidebar__add"
+            onClick={onAddEvent}
+          >
             + Add
           </button>
         )}
       </div>
 
+      {error && (
+        <p className="events-sidebar__empty" role="alert">
+          Unable to load events: {error.message}
+        </p>
+      )}
+
       <section>
         <h3 className="events-sidebar__section">On this day</h3>
-        {dayEvents.length ? (
+        {loading ? (
+          <p className="events-sidebar__empty">Loading events...</p>
+        ) : dayEvents.length ? (
           <ul className="events-list">{dayEvents.map(renderItem)}</ul>
         ) : (
           <p className="events-sidebar__empty">No Events Available</p>
@@ -92,7 +116,9 @@ export default function CalendarEventsSidebar({
 
       <section>
         <h3 className="events-sidebar__section">Upcoming</h3>
-        {upcoming.length ? (
+        {loading ? (
+          <p className="events-sidebar__empty">Loading events...</p>
+        ) : upcoming.length ? (
           <ul className="events-list">{upcoming.map(renderItem)}</ul>
         ) : (
           <p className="events-sidebar__empty">No Upcoming Events</p>
