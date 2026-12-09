@@ -60,6 +60,7 @@ export class MenuService {
                     sortOrder: 26,
                     name: 'Reports',
                     iconClass: 'bi bi-file-earmark-text',
+                    path:'/attendance/MembersAttendanceReport'
                 },
             ]
         }
