@@ -5,6 +5,8 @@ export interface CalendarEvent {
   name: string;
   date: string; // Format: YYYY-MM-DD
   category: string;
+  location: string;
+  budget: string;
   startTime: string; // Format: HH:mm
   endTime: string; // Format: HH:mm
   createdAt: Timestamp;
