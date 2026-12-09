@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import "./CalendarEventModal.css";
-import useAddEvents, { useUpdateEvent } from "../hooks/useCalendar";
+import useAddEvents, {
+  useUpdateEvent,
+  useDeleteEvent, 
+} from "../hooks/useCalendar";
 
 const DEFAULT_CATEGORIES = ["Meeting", "Training", "Holiday", "Deadline", "Other"];
 
@@ -18,20 +21,24 @@ export default function CalendarEventModal({
   isOpen,
   onClose,
   onSave,
+  onDelete, 
   initialData = null,
   defaultDate = "",
   categories = DEFAULT_CATEGORIES,
 }) {
   const [form, setForm] = useState(emptyForm(defaultDate));
   const [errors, setErrors] = useState({});
+  const [confirmingDelete, setConfirmingDelete] = useState(false); 
   const nameRef = useRef(null);
   const isEdit = Boolean(initialData);
 
   const { handleAddEvent, saving: adding, error: addError } = useAddEvents();
-      const { handleUpdateEvent, saving: updating, error: updateError } = useUpdateEvent();
+  const { handleUpdateEvent, saving: updating, error: updateError } = useUpdateEvent();
+  const { handleDeleteEvent, deleting, error: deleteError } = useDeleteEvent(); 
 
-      const saving = adding || updating;
-      const error = addError || updateError;
+  const saving = adding || updating;
+  const busy = saving || deleting;
+  const error = addError || updateError || deleteError;
 
   // Reset form whenever the modal opens
   useEffect(() => {
@@ -39,12 +46,12 @@ export default function CalendarEventModal({
     const reset = setTimeout(() => {
       setForm(initialData ? { ...emptyForm(), ...initialData } : emptyForm(defaultDate));
       setErrors({});
+      setConfirmingDelete(false);
       nameRef.current?.focus();
     }, 0);
     return () => clearTimeout(reset);
   }, [isOpen, initialData, defaultDate]);
 
-  // Close on Escape
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -64,7 +71,7 @@ export default function CalendarEventModal({
     if (!form.name.trim()) er.name = "Enter an event name.";
     if (!form.date) er.date = "Pick a date.";
     if (!form.category) er.category = "Choose a category.";
-    if(!form.location.trim()) er.location = "Enter a location.";
+    if (!form.location.trim()) er.location = "Enter a location.";
     if (!form.startTime) er.startTime = "Set a start time.";
     if (!form.endTime) er.endTime = "Set an end time.";
     if (form.startTime && form.endTime && form.endTime <= form.startTime) {
@@ -74,33 +81,44 @@ export default function CalendarEventModal({
     return Object.keys(er).length === 0;
   };
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  if (!validate()) return;
-  try {
-    const { id, _date, _key, createdAt, updatedAt, ...rest } = form;
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    try {
+      const { id, _date, _key, createdAt, updatedAt, ...rest } = form;
 
-    const payload = {
-      ...rest,
-      name: rest.name.trim(),
-      location: rest.location.trim(),
-      budget: String(rest.budget ?? "").trim(),
-    };
+      const payload = {
+        ...rest,
+        name: rest.name.trim(),
+        location: rest.location.trim(),
+        budget: String(rest.budget ?? "").trim(),
+      };
 
-    if (isEdit) {
-      await handleUpdateEvent(initialData.id, payload);
-    } else {
-      await handleAddEvent(payload);
+      if (isEdit) {
+        await handleUpdateEvent(initialData.id, payload);
+      } else {
+        await handleAddEvent(payload);
+      }
+
+      onSave?.(payload);
+      alert(isEdit ? "Event updated successfully!" : "Event added successfully!");
+      onClose();
+    } catch (err) {
+      console.error("Error saving calendar event:", err);
     }
+  };
 
-    onSave?.(payload);
-    alert(isEdit ? "Event updated successfully!" : "Event added successfully!");
-    onClose();
-  } catch (err) {
-    console.error("Error saving calendar event:", err);
-  }
-};
-
+  const handleDelete = async () => {
+    try {
+      await handleDeleteEvent(initialData.id);
+      onDelete?.(initialData.id);
+      alert("Event deleted successfully!");
+      onClose();
+    } catch (err) {
+      console.error("Error deleting calendar event:", err);
+      setConfirmingDelete(false);
+    }
+  };
 
   return (
     <div
@@ -216,7 +234,9 @@ const handleSubmit = async (e) => {
                 placeholder="e.g. Conference Room A"
                 value={form.location}
                 onChange={update("location")}
+                className={errors.location ? "has-error" : ""}
               />
+              {errors.location && <p className="em-error">{errors.location}</p>}
             </div>
 
             <div className="em-field">
@@ -236,16 +256,73 @@ const handleSubmit = async (e) => {
             </div>
           </div>
 
-          {error && <p className="em-error"> Adding event Error: {error.message}</p>}
+          {error && <p className="em-error">Error: {error.message}</p>}
 
-          <div className="em-actions">
-            <button type="button" className="em-btn em-btn-ghost" onClick={onClose}>
-              Cancel
-            </button>
-            <button type="submit" className="em-btn em-btn-primary" disabled={saving}>
-              {saving ? "Saving..." : isEdit ? "Save changes" : "Add event"}
-            </button>
-          </div>
+          {confirmingDelete ? (
+            <div className="em-actions em-actions-confirm">
+              <p className="em-confirm-text">
+                Delete “{form.name || "this event"}”? This can’t be undone.
+              </p>
+              <div className="em-actions-right">
+                <button
+                  type="button"
+                  className="em-btn em-btn-ghost"
+                  onClick={() => setConfirmingDelete(false)}
+                  disabled={deleting}
+                >
+                  Keep
+                </button>
+                <button
+                  type="button"
+                  className="em-btn em-btn-danger"
+                  onClick={handleDelete}
+                  disabled={deleting}
+                >
+                  {deleting ? "Deleting..." : "Yes, delete"}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="em-actions">
+              {isEdit && (
+                <button
+                  type="button"
+                  className="em-btn em-btn-danger-ghost"
+                  onClick={() => setConfirmingDelete(true)}
+                  disabled={busy}
+                >
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8h5.8l.6-8M6.8 7v3.5M9.2 7v3.5"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  Delete event
+                </button>
+              )}
+
+              <div className="em-actions-right">
+                <button
+                  type="button"
+                  className="em-btn em-btn-ghost"
+                  onClick={onClose}
+                  disabled={busy}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="em-btn em-btn-primary"
+                  disabled={busy}
+                >
+                  {saving ? "Saving..." : isEdit ? "Save changes" : "Add event"}
+                </button>
+              </div>
+            </div>
+          )}
         </form>
       </div>
     </div>

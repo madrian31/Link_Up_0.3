@@ -114,19 +114,49 @@
   gap: 12px;
 }
 
+/* ---------- Footer actions ---------- */
 .em-actions {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
   margin-top: 8px;
 }
 
+.em-actions-right {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Confirm-delete state: text sa taas, buttons sa baba */
+.em-actions.em-actions-confirm {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.em-actions.em-actions-confirm .em-actions-right {
+  margin-left: 0;
+  justify-content: flex-end;
+}
+.em-actions.em-actions-confirm .em-confirm-text {
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #374151;
+  margin: 0;
+}
+
+/* ---------- Buttons ---------- */
 .em-btn {
   height: 40px;
   padding: 0 18px;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   border-radius: 8px;
   cursor: pointer;
   transition: background 0.15s, opacity 0.15s;
@@ -150,12 +180,39 @@
   background: #f6f7f9;
 }
 
+.em-btn-danger-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #dc2626;
+  background: #fff;
+  border: 1px solid #fecaca;
+}
+.em-btn-danger-ghost:hover {
+  background: #fef2f2;
+}
+
+.em-btn-danger {
+  color: #fff;
+  background: #dc2626;
+  border: 1px solid #dc2626;
+}
+.em-btn-danger:hover {
+  opacity: 0.88;
+}
+
+.em-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .em-btn:focus-visible,
 .em-close:focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
 
+/* ---------- Calendar page ---------- */
 .calendar-header {
   display: flex;
   align-items: center;
@@ -181,10 +238,12 @@
   outline-offset: 2px;
 }
 
+/* ---------- Animations ---------- */
 @keyframes em-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
 @keyframes em-pop {
   from { opacity: 0; transform: translateY(8px) scale(0.98); }
   to { opacity: 1; transform: none; }
