@@ -7,7 +7,8 @@ import {
   updateDoc,
   doc,
   where,
-  query,Timestamp 
+  query,Timestamp, 
+  deleteDoc
 } from 'firebase/firestore'
 import type { QuerySnapshot } from 'firebase/firestore'
 
@@ -40,5 +41,8 @@ export async function updateCalendarEvents(id:string,payload:Partial<CalendarEve
     ...payload,
     updatedAt:Timestamp.now(),
   })
+}
 
+export async function deleteCalendarEvents(id: string): Promise<void> {
+  await deleteDoc(doc(db, COLLECTION, id))
 }

@@ -3,7 +3,7 @@ import type { CalendarEvent, CalendarEventInput } from '../types/calendar'
 import {
   addCalendarEvent,
   getCalendarEvents,
-  updateCalendarEvents,
+  updateCalendarEvents,deleteCalendarEvents,
 } from '../services/calendarServices'
 
 export function useGetEvents() {
@@ -75,4 +75,25 @@ export function useUpdateEvent() {
   )
 
   return { saving, error, handleUpdateEvent }
+}
+
+export function useDeleteEvent() {
+  const [deleting, setDeleting] = useState(false)
+  const [error, setError] = useState<Error | null>(null)
+
+  const handleDeleteEvent = useCallback(async (id: string) => {
+    setDeleting(true)
+    setError(null)
+    try {
+      await deleteCalendarEvents(id)
+    } catch (err) {
+      console.error('Error deleting calendar event:', err)
+      setError(err as Error)
+      throw err
+    } finally {
+      setDeleting(false)
+    }
+  }, [])
+
+  return { deleting, error, handleDeleteEvent }
 }
