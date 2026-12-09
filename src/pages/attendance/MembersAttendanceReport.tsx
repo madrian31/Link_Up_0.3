@@ -1,3 +1,5 @@
+import AttendanceBarChart from "../../components/Attendance/AttendanceTable";
+
 export default function MembersAttendanceReport(){
     return(
         <div>
