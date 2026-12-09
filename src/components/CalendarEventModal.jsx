@@ -8,6 +8,8 @@ const emptyForm = (date = "") => ({
   name: "",
   date,
   category: "",
+  location: "",
+  budget: "",
   startTime: "",
   endTime: "",
 });
@@ -58,6 +60,7 @@ export default function CalendarEventModal({
     if (!form.name.trim()) er.name = "Enter an event name.";
     if (!form.date) er.date = "Pick a date.";
     if (!form.category) er.category = "Choose a category.";
+    if(!form.location.trim()) er.location = "Enter a location.";
     if (!form.startTime) er.startTime = "Set a start time.";
     if (!form.endTime) er.endTime = "Set an end time.";
     if (form.startTime && form.endTime && form.endTime <= form.startTime) {
@@ -71,7 +74,7 @@ export default function CalendarEventModal({
     e.preventDefault();
     if (!validate()) return;
     try {
-      const payload = { ...form,name: form.name.trim() };
+      const payload = { ...form,name: form.name.trim(),location: form.location.trim(),budget: form.budget.trim() };
       await handleAddEvent(payload);
       onSave?.(payload);
       alert("Event added successfully!");
@@ -185,6 +188,35 @@ export default function CalendarEventModal({
                 className={errors.endTime ? "has-error" : ""}
               />
               {errors.endTime && <p className="em-error">{errors.endTime}</p>}
+            </div>
+          </div>
+
+          <div className="em-row">
+            <div className="em-field">
+              <label htmlFor="em-location">Location</label>
+              <input
+                id="em-location"
+                type="text"
+                placeholder="e.g. Conference Room A"
+                value={form.location}
+                onChange={update("location")}
+              />
+            </div>
+
+            <div className="em-field">
+              <label htmlFor="em-budget">Budget (₱)</label>
+              <input
+                id="em-budget"
+                type="number"
+                min="0"
+                step="0.01"
+                inputMode="decimal"
+                placeholder="0.00"
+                value={form.budget}
+                onChange={update("budget")}
+                className={errors.budget ? "has-error" : ""}
+              />
+              {errors.budget && <p className="em-error">{errors.budget}</p>}
             </div>
           </div>
 
