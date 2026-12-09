@@ -1,3 +1,5 @@
+import AttendanceBarChart from './AttendanceBarChart'
+
 export default function AttendanceBarChart(){
     return(
         <div>
