@@ -1,4 +1,4 @@
-import AttendanceBarChart from "../../components/Attendance/AttendanceTable";
+import AttendanceBarChart from "../../components/Attendance/AttendanceBarChart";
 
 export default function MembersAttendanceReport(){
     return(

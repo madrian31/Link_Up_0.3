@@ -1,9 +1,9 @@
-import AttendanceBarChart from './AttendanceBarChart'
+import './AttendanceBarChart.css'
 
 export default function AttendanceBarChart(){
     return(
         <div>
-            <h1>This is a bar chart</h1>
+            <p>This is a bar chart</p>
         </div>
     )
 }
