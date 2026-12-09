@@ -4,6 +4,7 @@ import App from "../App.jsx";
 import Calendar from "../pages/calendar/Calendar.tsx";
 import Dashboard from "../pages/dashboard/Dashboard.tsx";
 import MembersAttendance from "../pages/attendance/MembersAttendance.tsx";
+import MembersAttendanceReport from "../pages/attendance/MembersAttendanceReport.tsx";
 
 import MembersForm from "../pages/members/MembersForm.tsx";
 import MembersList from "../pages/members/MembersList.tsx";
@@ -21,6 +22,7 @@ export default function AppRoutes() {
         <Route path="members/MembersForm/:id" element={<MembersForm />} />
         <Route path="members/MembersArchives" element={<MembersArchives />} />
         <Route path="attendance/MembersAttendance" element={<MembersAttendance />} />
+        <Route path="attendance/MembersAttendanceReport" element={<MembersAttendanceReport/>}/>
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>
