@@ -21,6 +21,11 @@ function mapCalendarEvents(querySnapshot: QuerySnapshot): CalendarEvent[] {
   )
 }
 
+export async function getCalendarEvents(): Promise<CalendarEvent[]> {
+  const querySnapshot = await getDocs(collection(db, COLLECTION))
+  return mapCalendarEvents(querySnapshot)
+}
+
 export async function addCalendarEvent(
   data: CalendarEventInput
 ): Promise<CalendarEvent> {
@@ -29,7 +34,11 @@ export async function addCalendarEvent(
   return { id: docRef.id, ...data, createdAt }
 }
 
-export async function getCalendarEvents(): Promise<CalendarEvent[]> {
-  const querySnapshot = await getDocs(collection(db, COLLECTION))
-  return mapCalendarEvents(querySnapshot)
+export async function updateCalendarEvents(id:string,payload:Partial<CalendarEventInput>):Promise<void>{
+
+  await updateDoc(doc(db,COLLECTION,id),{
+    ...payload,
+    updatedAt:Timestamp.now(),
+  })
+
 }

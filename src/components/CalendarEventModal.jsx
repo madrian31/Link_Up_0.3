@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./CalendarEventModal.css";
-import useAddEvents from "../hooks/useCalendar";
+import useAddEvents, { useUpdateEvent } from "../hooks/useCalendar";
 
 const DEFAULT_CATEGORIES = ["Meeting", "Training", "Holiday", "Deadline", "Other"];
 
@@ -27,7 +27,11 @@ export default function CalendarEventModal({
   const nameRef = useRef(null);
   const isEdit = Boolean(initialData);
 
-  const{ handleAddEvent, saving,error } = useAddEvents();
+  const { handleAddEvent, saving: adding, error: addError } = useAddEvents();
+      const { handleUpdateEvent, saving: updating, error: updateError } = useUpdateEvent();
+
+      const saving = adding || updating;
+      const error = addError || updateError;
 
   // Reset form whenever the modal opens
   useEffect(() => {
@@ -70,20 +74,32 @@ export default function CalendarEventModal({
     return Object.keys(er).length === 0;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-    try {
-      const payload = { ...form,name: form.name.trim(),location: form.location.trim(),budget: form.budget.trim() };
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  if (!validate()) return;
+  try {
+    const { id, _date, _key, createdAt, updatedAt, ...rest } = form;
+
+    const payload = {
+      ...rest,
+      name: rest.name.trim(),
+      location: rest.location.trim(),
+      budget: String(rest.budget ?? "").trim(),
+    };
+
+    if (isEdit) {
+      await handleUpdateEvent(initialData.id, payload);
+    } else {
       await handleAddEvent(payload);
-      onSave?.(payload);
-      alert("Event added successfully!");
-      onClose();
-    } catch (err) {
-      console.error("Error adding calendar event:", err);
     }
-    
-  };
+
+    onSave?.(payload);
+    alert(isEdit ? "Event updated successfully!" : "Event added successfully!");
+    onClose();
+  } catch (err) {
+    console.error("Error saving calendar event:", err);
+  }
+};
 
 
   return (

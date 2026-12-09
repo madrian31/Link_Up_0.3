@@ -1,29 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { CalendarEvent, CalendarEventInput } from '../types/calendar'
-import { addCalendarEvent, getCalendarEvents } from '../services/calendarServices'
-
-export default function useAddEvents() {
-  const [calendarEvents, setCalendarEvents] = useState<CalendarEvent[]>([])
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<Error | null>(null)
-
-  const handleAddEvent = useCallback(async (event: CalendarEventInput) => {
-    setSaving(true)
-    setError(null)
-    try {
-      const newEvent = await addCalendarEvent(event)
-      setCalendarEvents(prev => [...prev, newEvent])
-    } catch (err) {
-      console.error('Error adding calendar event:', err)
-      setError(err as Error)
-      throw err 
-    } finally {
-      setSaving(false)
-    }
-  }, [])
-
-  return { calendarEvents, saving, error, handleAddEvent }
-}
+import {
+  addCalendarEvent,
+  getCalendarEvents,
+  updateCalendarEvents,
+} from '../services/calendarServices'
 
 export function useGetEvents() {
   const [calendarEvents, setCalendarEvents] = useState<CalendarEvent[]>([])
@@ -49,4 +30,49 @@ export function useGetEvents() {
   }, [fetchEvents])
 
   return { calendarEvents, loading, error, fetchEvents }
+}
+
+export default function useAddEvents() {
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<Error | null>(null)
+
+  const handleAddEvent = useCallback(async (event: CalendarEventInput) => {
+    setSaving(true)
+    setError(null)
+    try {
+      await addCalendarEvent(event)
+    } catch (err) {
+      console.error('Error adding calendar event:', err)
+      setError(err as Error)
+      throw err
+    } finally {
+      setSaving(false)
+    }
+  }, [])
+
+  return { saving, error, handleAddEvent }
+}
+
+export function useUpdateEvent() {
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<Error | null>(null)
+
+  const handleUpdateEvent = useCallback(
+    async (id: string, payload: Partial<CalendarEventInput>) => {
+      setSaving(true)
+      setError(null)
+      try {
+        await updateCalendarEvents(id, payload)
+      } catch (err) {
+        console.error('Error updating calendar event:', err)
+        setError(err as Error)
+        throw err
+      } finally {
+        setSaving(false)
+      }
+    },
+    []
+  )
+
+  return { saving, error, handleUpdateEvent }
 }

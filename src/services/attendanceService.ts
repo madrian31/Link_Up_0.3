@@ -12,7 +12,7 @@ import {
 
 import { db } from '../firebase/firebase'
 
-const COLLECTION = 'Attendance' // gamitin ang pangalang nasa Firebase console mo
+const COLLECTION = 'Attendance' 
 
 export async function getAllAttendanceRecords(): Promise<AttendanceRecord[]> {
   const snapshot = await getDocs(collection(db, COLLECTION))
