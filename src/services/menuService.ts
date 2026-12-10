@@ -63,6 +63,39 @@ export class MenuService {
                     path:'/attendance/MembersAttendanceReport'
                 },
             ]
+        },
+        
+        {
+            sortOrder:100,
+            name:'Settings',
+            iconClass: 'bi bi-gear',
+            subMenuItems: [
+                {
+                    sortOrder:110,
+                    name:'General',
+                    iconClass: 'bi bi-sliders',
+                    path:''
+                },
+                 {
+                    sortOrder:115,
+                    name:'Manage List',
+                    iconClass: 'bi bi-list-ul',
+                    path:''
+                },
+                {
+                    sortOrder:120,
+                    name:'Departments',
+                    iconClass: 'bi bi-diagram-3',
+                    path:''
+                },
+                 {
+                    sortOrder:125,
+                    name:'Users',
+                    iconClass: 'bi bi-person-gear',
+                    path:''
+                }
+
+            ]
         }
 
     ];
