@@ -31,6 +31,10 @@ export default function CalendarEventModal({
   const [confirmingDelete, setConfirmingDelete] = useState(false); 
   const nameRef = useRef(null);
   const isEdit = Boolean(initialData);
+  
+  const [addingCategory, setAddingCategory] = useState(false);
+  const [newCategory, setNewCategory] = useState("");
+  const [customCategories, setCustomCategories] = useState([]);
 
   const { handleAddEvent, saving: adding, error: addError } = useAddEvents();
   const { handleUpdateEvent, saving: updating, error: updateError } = useUpdateEvent();
@@ -47,6 +51,8 @@ export default function CalendarEventModal({
       setForm(initialData ? { ...emptyForm(), ...initialData } : emptyForm(defaultDate));
       setErrors({});
       setConfirmingDelete(false);
+      setAddingCategory(false);
+      setNewCategory("");
       nameRef.current?.focus();
     }, 0);
     return () => clearTimeout(reset);
@@ -117,9 +123,11 @@ export default function CalendarEventModal({
     } catch (err) {
       console.error("Error deleting calendar event:", err);
       setConfirmingDelete(false);
+      
     }
   };
 
+  
   return (
     <div
       className="em-overlay"
