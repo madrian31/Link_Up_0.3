@@ -11,11 +11,24 @@ function MenuIcon({ iconClass }) {
 
 export default function Sidebar() {
   const location = useLocation()
-  const [collapsed, setCollapsed] = useState(() => window.innerWidth <= 768)
-  const [membersOpen, setMembersOpen] = useState(
-    () => location.pathname.startsWith('/members') || location.pathname.startsWith('/attendance'),
-  )
   const menuItems = menuService.getMenuItems()
+
+  const isGroupActive = (item) =>
+    item.subMenuItems.some((child) => child.path && location.pathname.startsWith(child.path))
+
+  const [collapsed, setCollapsed] = useState(() => window.innerWidth <= 768)
+
+  // Hiwalay na open state ng bawat group: { [sortOrder]: true/false }
+  // Sa simula, bukas ang group na may active na child
+  const [openMenus, setOpenMenus] = useState(() => {
+    const initial = {}
+    menuItems.forEach((item) => {
+      if (item.subMenuItems && isGroupActive(item)) {
+        initial[item.sortOrder] = true
+      }
+    })
+    return initial
+  })
 
   useEffect(() => {
     const collapseOnSmallScreens = () => {
@@ -26,13 +39,13 @@ export default function Sidebar() {
     return () => window.removeEventListener('resize', collapseOnSmallScreens)
   }, [])
 
-  const toggleMembers = () => {
+  const toggleGroup = (sortOrder) => {
     if (collapsed) {
       setCollapsed(false)
-      setMembersOpen(true)
+      setOpenMenus((prev) => ({ ...prev, [sortOrder]: true }))
       return
     }
-    setMembersOpen((open) => !open)
+    setOpenMenus((prev) => ({ ...prev, [sortOrder]: !prev[sortOrder] }))
   }
 
   return (
@@ -60,66 +73,70 @@ export default function Sidebar() {
 
       <nav className="sidebar-nav" aria-label="Main navigation">
         <ul className="sidebar-list">
-          {menuItems.map((item) => (
-            <li key={item.sortOrder}>
-              {item.subMenuItems ? (
-                <>
-                  <button
-                    className={`sidebar-link sidebar-group-toggle${item.subMenuItems.some((child) => child.path && location.pathname.startsWith(child.path)) ? ' is-active' : ''}`}
-                    type="button"
-                    aria-expanded={membersOpen}
-                    onClick={toggleMembers}
+          {menuItems.map((item) => {
+            const isOpen = !!openMenus[item.sortOrder]
+
+            return (
+              <li key={item.sortOrder}>
+                {item.subMenuItems ? (
+                  <>
+                    <button
+                      className={`sidebar-link sidebar-group-toggle${isGroupActive(item) ? ' is-active' : ''}`}
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleGroup(item.sortOrder)}
+                      title={collapsed ? item.name : undefined}
+                    >
+                      <MenuIcon iconClass={item.iconClass} />
+                      <span className="sidebar-label">{item.name}</span>
+                      <svg className="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m7 10 5 5 5-5" />
+                      </svg>
+                    </button>
+                    {isOpen && (
+                      <ul className="sidebar-sublist">
+                        {item.subMenuItems.map((child) => (
+                          <li key={child.sortOrder}>
+                            {child.path ? (
+                              <NavLink
+                                className={({ isActive }) => `sidebar-link${isActive ? ' is-active' : ''}`}
+                                to={child.path}
+                                data-label={child.name}
+                                title={collapsed ? child.name : undefined}
+                              >
+                                <MenuIcon iconClass={child.iconClass} />
+                                <span className="sidebar-label">{child.name}</span>
+                              </NavLink>
+                            ) : (
+                              <span
+                                className="sidebar-link is-disabled"
+                                aria-disabled="true"
+                                title={`${child.name} is not available yet`}
+                              >
+                                <MenuIcon iconClass={child.iconClass} />
+                                <span className="sidebar-label">{child.name}</span>
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                ) : (
+                  <NavLink
+                    className={({ isActive }) => `sidebar-link${isActive ? ' is-active' : ''}`}
+                    to={item.path}
+                    data-label={item.name}
                     title={collapsed ? item.name : undefined}
+                    end
                   >
                     <MenuIcon iconClass={item.iconClass} />
                     <span className="sidebar-label">{item.name}</span>
-                    <svg className="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="m7 10 5 5 5-5" />
-                    </svg>
-                  </button>
-                  {membersOpen && (
-                    <ul className="sidebar-sublist">
-                      {item.subMenuItems.map((child) => (
-                        <li key={child.sortOrder}>
-                          {child.path ? (
-                            <NavLink
-                              className={({ isActive }) => `sidebar-link${isActive ? ' is-active' : ''}`}
-                              to={child.path}
-                              data-label={child.name}
-                              title={collapsed ? child.name : undefined}
-                            >
-                              <MenuIcon iconClass={child.iconClass} />
-                              <span className="sidebar-label">{child.name}</span>
-                            </NavLink>
-                          ) : (
-                            <span
-                              className="sidebar-link is-disabled"
-                              aria-disabled="true"
-                              title={`${child.name} is not available yet`}
-                            >
-                              <MenuIcon iconClass={child.iconClass} />
-                              <span className="sidebar-label">{child.name}</span>
-                            </span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </>
-              ) : (
-                <NavLink
-                  className={({ isActive }) => `sidebar-link${isActive ? ' is-active' : ''}`}
-                  to={item.path}
-                  data-label={item.name}
-                  title={collapsed ? item.name : undefined}
-                  end
-                >
-                  <MenuIcon iconClass={item.iconClass} />
-                  <span className="sidebar-label">{item.name}</span>
-                </NavLink>
-              )}
-            </li>
-          ))}
+                  </NavLink>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </nav>
     </aside>
