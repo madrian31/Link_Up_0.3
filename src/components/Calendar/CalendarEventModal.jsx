@@ -31,10 +31,9 @@ export default function CalendarEventModal({
   const [confirmingDelete, setConfirmingDelete] = useState(false); 
   const nameRef = useRef(null);
   const isEdit = Boolean(initialData);
-  
-  const [addingCategory, setAddingCategory] = useState(false);
+
+  const [handleAddCategory, setAddCategory] = useState(false);
   const [newCategory, setNewCategory] = useState("");
-  const [customCategories, setCustomCategories] = useState([]);
 
   const { handleAddEvent, saving: adding, error: addError } = useAddEvents();
   const { handleUpdateEvent, saving: updating, error: updateError } = useUpdateEvent();
