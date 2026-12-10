@@ -1,1 +1,201 @@
-/*AttendanceBarChart CSS Styles*/
+.attendance-chart {
+  --chart-height: 220px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px 16px;
+  margin-bottom: 24px;
+}
+
+/* Header */
+.attendance-chart .chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.attendance-chart .chart-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.attendance-chart .chart-subtitle {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.attendance-chart .chart-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.attendance-chart .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.attendance-chart .legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.attendance-chart .legend-swatch-bar {
+  background: var(--navy);
+}
+
+.attendance-chart .legend-swatch-perfect {
+  background: var(--focus);
+}
+
+/* Layout */
+.attendance-chart .chart-body {
+  display: flex;
+  gap: 8px;
+}
+
+.attendance-chart .chart-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Y axis */
+.attendance-chart .y-axis {
+  position: relative;
+  width: 34px;
+  height: var(--chart-height);
+  margin-top: 22px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.attendance-chart .y-axis span {
+  position: absolute;
+  right: 0;
+}
+
+/* Plot */
+.attendance-chart .plot-area {
+  position: relative;
+  height: var(--chart-height);
+  margin-top: 22px;
+}
+
+.attendance-chart .grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--border);
+}
+
+.attendance-chart .grid-line-top {
+  top: 0;
+}
+
+.attendance-chart .grid-line-middle {
+  top: 50%;
+}
+
+.attendance-chart .grid-line-base {
+  bottom: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Bars */
+.attendance-chart .bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 8px;
+}
+
+.attendance-chart .bar-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.attendance-chart .bar {
+  position: relative;
+  width: 100%;
+  max-width: 60px;
+  background: var(--navy);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease, background 0.15s ease;
+}
+
+.attendance-chart .bar-perfect {
+  background: var(--focus);
+}
+
+.attendance-chart .bar-column:hover .bar {
+  background: var(--accent);
+}
+
+.attendance-chart .bar-column:hover .bar-perfect {
+  background: var(--focus);
+  opacity: 0.85;
+}
+
+.attendance-chart .bar-value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Month labels */
+.attendance-chart .month-labels {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.attendance-chart .month-label {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .attendance-chart .chart-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .attendance-chart .bars,
+  .attendance-chart .month-labels {
+    gap: 4px;
+  }
+
+  .attendance-chart .bar-value {
+    font-size: 10px;
+  }
+}
+
+/* Loading / error */
+.attendance-chart .chart-status {
+  margin: 0;
+  padding: 40px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
