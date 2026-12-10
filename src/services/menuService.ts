@@ -64,7 +64,25 @@ export class MenuService {
                 },
             ]
         },
-        
+         {
+            sortOrder: 30,
+            name: 'Finance',
+            iconClass: 'bi bi-wallet2',
+            subMenuItems: [
+                {
+                    sortOrder: 31,
+                    name: 'Tithes',
+                    iconClass: 'bi bi-cash-stack',
+                    path: '/finance/Tithes',
+                },
+                {
+                    sortOrder: 39,
+                    name: 'Report',
+                    iconClass: 'bi bi-file-earmark-bar-graph',
+                    path: '',
+                }
+            ]
+        },
         {
             sortOrder:100,
             name:'Settings',
