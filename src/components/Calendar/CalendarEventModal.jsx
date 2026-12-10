@@ -50,7 +50,7 @@ export default function CalendarEventModal({
       setForm(initialData ? { ...emptyForm(), ...initialData } : emptyForm(defaultDate));
       setErrors({});
       setConfirmingDelete(false);
-      setAddingCategory(false);
+      setAddCategory(false);
       setNewCategory("");
       nameRef.current?.focus();
     }, 0);
@@ -122,11 +122,9 @@ export default function CalendarEventModal({
     } catch (err) {
       console.error("Error deleting calendar event:", err);
       setConfirmingDelete(false);
-      
     }
   };
 
-  
   return (
     <div
       className="em-overlay"
@@ -186,7 +184,16 @@ export default function CalendarEventModal({
             </div>
 
             <div className="em-field">
-              <label htmlFor="em-category">Category</label>
+              <div className="em-label-row">
+                <label htmlFor="em-category">Category</label>
+                <button
+                  type="button"
+                  className="em-link-btn"
+                  onClick={() => setAddCategory(true)}
+                >
+                  + New
+                </button>
+              </div>
               <select
                 id="em-category"
                 value={form.category}
