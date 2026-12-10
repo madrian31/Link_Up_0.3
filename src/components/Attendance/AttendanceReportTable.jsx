@@ -8,8 +8,6 @@ import getSundaysPerMonth from '../../utils/getSundaysPerMonth'
 import { toDateKey, formatDate } from '../../utils/date'
 import { MONTHS } from "../../utils/months";
 
-import MonthNavigation from "../MonthNavigator";
-
 import './AttendanceReportTable.css'
 
 
@@ -21,8 +19,6 @@ export default function AttendanceReportTable(){
     const [currentMonth, setCurrentMonth] = useState(new Date())
     const [year] = useState(new Date().getFullYear()) 
     
-
-
     const sundaysByMonth = useMemo(
         () => MONTHS.map((_, monthIndex) => getSundaysPerMonth(year, monthIndex)),
         [year]
