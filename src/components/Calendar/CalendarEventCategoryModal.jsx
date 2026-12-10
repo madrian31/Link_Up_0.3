@@ -1,8 +1,10 @@
 import { useState } from "react";
 import "./CalendarEventCategoryModal.css";
+import IconLibrary from "../IconLibrary"; 
 
 export default function CalendarEventCategoryModal({ onClose }) {
   const [newCategory, setNewCategory] = useState("");
+  const [iconClass, setIconClass] = useState("bi bi-sun");
 
   return (
     <div
@@ -25,6 +27,12 @@ export default function CalendarEventCategoryModal({ onClose }) {
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value)}
             />
+          </div>
+
+          <div className="em-field">
+            <label>Icon</label>
+            <IconLibrary value={iconClass} onChange={setIconClass} 
+            only={["birthday", "celebration"]} />
           </div>
 
           <div className="em-actions">
