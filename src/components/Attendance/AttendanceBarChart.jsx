@@ -4,8 +4,7 @@ import { getAllAttendanceRecords } from "../../services/attendanceService";
 import getSundaysPerMonth from "../../utils/getSundaysPerMonth";
 import { toDateKey } from "../../utils/date";
 import "./AttendanceBarChart.css";
-
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+import { MONTHS } from "../../utils/months";
 
 function getMonthlyAttendance(records, members, year) {
   const statusMap = new Map();

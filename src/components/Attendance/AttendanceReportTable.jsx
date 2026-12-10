@@ -6,6 +6,7 @@ import SearchFilter from '../Members/SearchFilter'
 
 import getSundaysPerMonth from '../../utils/getSundaysPerMonth'
 import { toDateKey, formatDate } from '../../utils/date'
+import { MONTHS } from "../../utils/months";
 
 import MonthNavigation from "../MonthNavigator";
 
@@ -20,10 +21,7 @@ export default function AttendanceReportTable(){
     const [currentMonth, setCurrentMonth] = useState(new Date())
     const [year] = useState(new Date().getFullYear()) 
     
-    const MONTHS = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ]
+
 
     const sundaysByMonth = useMemo(
         () => MONTHS.map((_, monthIndex) => getSundaysPerMonth(year, monthIndex)),
