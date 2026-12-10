@@ -5,6 +5,8 @@ import useAddEvents, {
   useDeleteEvent, 
 } from "../../hooks/useCalendar";
 
+import CalendarEventCategoryModal from "./CalendarEventCategoryModal";
+
 const DEFAULT_CATEGORIES = ["Meeting", "Training", "Holiday", "Deadline", "Other"];
 
 const emptyForm = (date = "") => ({
@@ -33,7 +35,6 @@ export default function CalendarEventModal({
   const isEdit = Boolean(initialData);
 
   const [handleAddCategory, setAddCategory] = useState(false);
-  const [newCategory, setNewCategory] = useState("");
 
   const { handleAddEvent, saving: adding, error: addError } = useAddEvents();
   const { handleUpdateEvent, saving: updating, error: updateError } = useUpdateEvent();
@@ -51,7 +52,6 @@ export default function CalendarEventModal({
       setErrors({});
       setConfirmingDelete(false);
       setAddCategory(false);
-      setNewCategory("");
       nameRef.current?.focus();
     }, 0);
     return () => clearTimeout(reset);
@@ -59,10 +59,14 @@ export default function CalendarEventModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    const onKey = (e) => e.key === "Escape" && onClose();
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      if (handleAddCategory) setAddCategory(false);
+      else onClose();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, handleAddCategory]);
 
   if (!isOpen) return null;
 
@@ -339,6 +343,9 @@ export default function CalendarEventModal({
           )}
         </form>
       </div>
+      {handleAddCategory && (
+      <CalendarEventCategoryModal onClose={() => setAddCategory(false)} />
+    )}
     </div>
   );
 }
