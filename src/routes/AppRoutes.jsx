@@ -2,7 +2,11 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import App from "../App.jsx";
 
 import Calendar from "../pages/calendar/Calendar.tsx";
+
 import Dashboard from "../pages/dashboard/Dashboard.tsx";
+
+import Tithes from "../pages/finance/Tithes.tsx"
+
 import MembersAttendance from "../pages/attendance/MembersAttendance.tsx";
 import MembersAttendanceReport from "../pages/attendance/MembersAttendanceReport.tsx";
 
@@ -17,6 +21,7 @@ export default function AppRoutes() {
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="calendar/Calendar" element={<Calendar />} />
         <Route path="dashboard" element={<Dashboard />} />
+        <Route path="finance/Tithes" element={<Tithes/>} />
         <Route path="members/MembersList" element={<MembersList />} />
         <Route path="members/MembersForm" element={<MembersForm />} />
         <Route path="members/MembersForm/:id" element={<MembersForm />} />
