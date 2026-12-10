@@ -85,13 +85,13 @@ export class MenuService {
                 {
                     sortOrder:120,
                     name:'Departments',
-                    iconClass: 'bi bi-diagram-3',
+                    iconClass: 'bi bi-person-vcard',
                     path:''
                 },
                  {
                     sortOrder:125,
                     name:'Users',
-                    iconClass: 'bi bi-person-gear',
+                    iconClass: 'bi bi-person-gear'  ,
                     path:''
                 }
 
