@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import AppRoutes from './routes/AppRoutes.jsx'
 import 'bootstrap-icons/font/bootstrap-icons.css'
+import "@fortawesome/fontawesome-free/css/all.min.css";
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

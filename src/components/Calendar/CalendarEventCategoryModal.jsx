@@ -32,7 +32,8 @@ export default function CalendarEventCategoryModal({ onClose }) {
           <div className="em-field">
             <label>Icon</label>
             <IconLibrary value={iconClass} onChange={setIconClass} 
-            only={["birthday", "celebration"]} />
+            // only={["birthday", "celebration"]} 
+            />
           </div>
 
           <div className="em-actions">
