@@ -140,7 +140,7 @@ export class MenuService {
     }
 
     members(sortOrder: number): MenuItem {
-        return this.findMenuItem(sortOrder) ?? this.menuItems[1];
+        return this.findMenuItem(sortOrder) ?? this.findMenuItem(20)!;
     }
 
 }
