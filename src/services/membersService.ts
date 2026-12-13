@@ -42,7 +42,6 @@ const buildMemberData = (input: MemberInput) => ({
   phone: input.phone.trim(),
   birthday: input.birthday,
   age: computeAge(input.birthday),
-  IsArchived: false,
 })
 
 export async function getMemberById(id: string) {
@@ -54,6 +53,7 @@ export async function getMemberById(id: string) {
 export const addMember = (input: MemberInput) =>
   addDoc(collection(db, MEMBERS), {
     ...buildMemberData(input),
+    IsArchived: false,
     createdAt: Timestamp.now(),
   })
 
