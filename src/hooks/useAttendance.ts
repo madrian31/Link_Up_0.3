@@ -1,5 +1,5 @@
 import { AttendanceRecord } from '../types/attendance'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
     getAllAttendanceRecords,
     addAttendanceRecord,
@@ -32,41 +32,52 @@ export default function useAttendance() {
         return () => { cancelled = true }
     }, [])
 
+    const pending = useRef(new Set<string>())
+
     const handleAttendanceChange = useCallback(
-    async (memberId: string, date: string, status: AttendanceStatus) => {
-        const existing = attendanceRecords.find(
-            r => r.memberId === memberId && r.date === date
-        )
-        const previous = attendanceRecords
+        async (memberId: string, date: string, status: AttendanceStatus) => {
+            const key = `${memberId}-${date}`
+            if (pending.current.has(key)) return // may sine-save pa
+            pending.current.add(key)
+            setError(null)
 
-        try {
-            if (existing) {
+            const existing = attendanceRecords.find(
+                r => r.memberId === memberId && r.date === date
+            )
+            const tempId = `temp-${key}`
+
+            // optimistic update
+            setAttendanceRecords(prev =>
+                existing
+                    ? prev.map(r => (r.id === existing.id ? { ...r, status } : r))
+                    : [...prev, { id: tempId, memberId, date, status }]
+            )
+
+            try {
+                if (existing) {
+                    await updateAttendanceRecord(existing.id, { status })
+                } else {
+                    const created = await addAttendanceRecord({ memberId, date, status })
+                    setAttendanceRecords(prev =>
+                        prev.map(r => (r.id === tempId ? created : r))
+                    )
+                }
+            } catch (err) {
+                console.error('Error updating attendance record:', err)
+                // yung record lang na nag-fail ang ibabalik
                 setAttendanceRecords(prev =>
-                    prev.map(r => (r.id === existing.id ? { ...r, status } : r))
+                    existing
+                        ? prev.map(r => (r.id === existing.id ? existing : r))
+                        : prev.filter(r => r.id !== tempId)
                 )
-                await updateAttendanceRecord(existing.id, { status })
-            } else {
-                const tempId = `temp-${memberId}-${date}`
-                setAttendanceRecords(prev => [
-                    ...prev,
-                    { id: tempId, memberId, date, status },
-                ])
-
-                const created = await addAttendanceRecord({ memberId, date, status })
-
-                setAttendanceRecords(prev =>
-                    prev.map(r => (r.id === tempId ? created : r))
-                )
+                setError(err as Error)
+                throw err
+            } finally {
+                pending.current.delete(key)
             }
-        } catch (err) {
-            console.error('Error updating attendance record:', err)
-            setAttendanceRecords(previous) 
-            setError(err as Error)
-            throw err
-        }
-    },
-    [attendanceRecords]
-)
+        },
+        [attendanceRecords]
+    )
 
     return { attendanceRecords, handleAttendanceChange, loading, error }
 }
