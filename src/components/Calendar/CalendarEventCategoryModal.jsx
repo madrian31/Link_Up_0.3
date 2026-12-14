@@ -1,10 +1,25 @@
 import { useState } from "react";
 import "./CalendarEventCategoryModal.css";
 import IconLibrary from "../IconLibrary"; 
+import useAddCategory from "../../hooks/useCategory";
 
 export default function CalendarEventCategoryModal({ onClose }) {
   const [newCategory, setNewCategory] = useState("");
   const [iconClass, setIconClass] = useState("bi bi-sun");
+  const { handleAddCategory, saving, error } = useAddCategory();
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const name = newCategory.trim();
+    if (!name) return;
+
+    try {
+      await handleAddCategory({ name, iconClass });
+      onClose();
+    } catch {
+      // The hook exposes the error for display in the modal.
+    }
+  };
 
   return (
     <div
@@ -16,7 +31,7 @@ export default function CalendarEventCategoryModal({ onClose }) {
           <h2 id="ec-title">Add category</h2>
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={handleSubmit}>
           <div className="em-field">
             <label htmlFor="ec-name">Category name</label>
             <input
@@ -41,8 +56,9 @@ export default function CalendarEventCategoryModal({ onClose }) {
               <button type="button" className="em-btn em-btn-ghost" onClick={onClose}>
                 Cancel
               </button>
-              <button type="submit" className="em-btn em-btn-primary">
-                Add category
+              {error && <span className="em-error">{error.message}</span>}
+              <button type="submit" className="em-btn em-btn-primary" disabled={saving}>
+                {saving ? "Adding..." : "Add category"}
               </button>
             </div>
           </div>

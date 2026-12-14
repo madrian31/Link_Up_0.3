@@ -46,7 +46,6 @@ export default function useAttendance() {
             )
             const tempId = `temp-${key}`
 
-            // optimistic update
             setAttendanceRecords(prev =>
                 existing
                     ? prev.map(r => (r.id === existing.id ? { ...r, status } : r))
@@ -64,7 +63,6 @@ export default function useAttendance() {
                 }
             } catch (err) {
                 console.error('Error updating attendance record:', err)
-                // yung record lang na nag-fail ang ibabalik
                 setAttendanceRecords(prev =>
                     existing
                         ? prev.map(r => (r.id === existing.id ? existing : r))
