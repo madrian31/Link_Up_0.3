@@ -37,7 +37,7 @@ export default function useAttendance() {
     const handleAttendanceChange = useCallback(
         async (memberId: string, date: string, status: AttendanceStatus) => {
             const key = `${memberId}-${date}`
-            if (pending.current.has(key)) return // may sine-save pa
+            if (pending.current.has(key)) return 
             pending.current.add(key)
             setError(null)
 
